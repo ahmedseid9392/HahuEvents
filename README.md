@@ -1,165 +1,116 @@
-# HahuEvents — Event Registration Management System
+# HahuEvents
 
-A desktop-based Event Registration Management System developed using C# Windows Forms. The system helps administrators manage organizer accounts and monitor system-wide events, while organizers manage their own events, participant registrations, and attendance.
+HahuEvents is an event registration management application for administrators and organizers. It includes a Windows Forms desktop application, an ASP.NET Core API project, and a shared Entity Framework Core data layer with SQL Server support.
 
-## 1. Project Overview
+## Features
 
-HahuEvents is developed as a team software engineering project using a phased development approach.
+- Administrator and organizer login
+- Organizer account registration and management
+- Event creation, editing, publishing, and cancellation
+- Participant registration with duplicate and capacity checks
+- Attendance status tracking
+- Administrator and organizer dashboards
+- Entity Framework Core entities and migrations for SQL Server
 
-### Project Objectives
-
-- Provide secure login and role-based access.
-- Allow administrators to manage organizer accounts and view all events.
-- Allow organizers to create, publish, edit, and cancel their own events.
-- Manage participant registrations and attendance.
-- Generate reports based on user permissions.
-- Develop a foundation that can later integrate with an ASP.NET Web API and a database.
-
-### Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming language | C# |
-| Desktop interface | Windows Forms |
-| Development environment | Visual Studio |
-| Version control | Git and GitHub |
-| Backend — Phase 2 | ASP.NET Web API |
-| Database — Phase 2 | SQL Server or PostgreSQL |
-| Web interface — Phase 3 | Web application connected to the same API |
-
-## 2. Project Folder Structure
+## Project Structure
 
 ```text
 HahuEvents/
-├── HahuEvents.sln
-├── README.md
-├── src/
-│   └── HahuEvents.Desktop/
-│       ├── Forms/
-│       ├── Models/
-│       ├── Services/
-│       ├── Program.cs
-│       └── HahuEvents.Desktop.csproj
-├── tests/
-│   └── HahuEvents.Tests/
-└── docs/
- ├── business-rules.md
-    
-    
+├── HahuEvents.slnx
+└── src/
+    ├── HahuEvents.Desktop/
+    │   ├── Forms/
+    │   ├── Models/
+    │   ├── Services/
+    │   └── HahuEvents.Desktop.csproj
+    ├── HahuEvents.BusinessApi/
+    │   ├── Controllers/
+    │   ├── Program.cs
+    │   └── HahuEvents.BusinessApi.csproj
+    └── HahuEvents.Data/
+        ├── Context/
+        ├── Entities/
+        ├── Migrations/
+        └── HahuEvents.Data.csproj
 ```
 
-## 3. Forms — User Interface
+## Technology
 
-The `Forms/` folder contains the Windows Forms screens used by administrators and organizers.
-
-| File | Responsibility |
+| Component | Technology |
 |---|---|
-| `LoginForm.cs` | User login |
-| `AdminDashboardForm.cs` | Administrator dashboard |
-| `OrganizerDashboardForm.cs` | Organizer dashboard |
-| `ManageOrganizersForm.cs` | Manage organizer accounts |
-| `AllEventsForm.cs` | View and filter all events |
-| `EventDetailsForm.cs` | View event information |
-| `EventForm.cs` | Create or edit an event |
-| `MyEventsForm.cs` | Manage the current organizer's events |
-| `RegistrationsForm.cs` | Manage participant registrations |
-| `AttendanceForm.cs` | Mark and view attendance |
-| `SystemReportsForm.cs` | View system-wide reports |
-| `MyReportsForm.cs` | View reports for the organizer's events |
-| `SystemSettingsForm.cs` | Manage system-wide settings |
+| Desktop UI | C# 14, .NET 10, Windows Forms |
+| API | ASP.NET Core 10 |
+| Database access | Entity Framework Core 10 |
+| Database | SQL Server |
+| API documentation | OpenAPI |
 
-**Naming convention:** Each form uses PascalCase and ends with `Form`. Visual Studio normally generates its associated `.Designer.cs` and `.resx` files.
+## Getting Started
 
-## 4. Models — Shared Data Structures
+### Prerequisites
 
-The `Models/` folder defines the main entities and enumerations shared across the application.
+- Windows 10 or later
+- .NET 10 SDK
+- Visual Studio 2026 or a compatible IDE with the Windows desktop workload
+- SQL Server for running the API data layer
 
-| File | Responsibility |
-|---|---|
-| `User.cs` | User identity, credentials hash, role, and account status |
-| `UserRole.cs` | Defines `Administrator` and `Organizer` |
-| `Event.cs` | Event details and organizer ownership |
-| `EventStatus.cs` | Defines `Draft`, `Published`, and `Cancelled` |
-| `Participant.cs` | Participant contact information |
-| `Registration.cs` | Event-participant registration information |
-| `RegistrationStatus.cs` | Defines `Active` and `Cancelled` |
-| `AttendanceStatus.cs` | Defines `NotMarked`, `Present`, and `Absent` |
+### Run the Desktop Application
 
-All team members must use these shared model definitions rather than creating duplicate versions.
+1. Clone the repository:
 
-## 5. Services — Business Logic
+   ```powershell
+   git clone https://github.com/ahmedseid9392/HahuEvents.git
+   cd HahuEvents
+   ```
 
-The `Services/` folder contains the application operations and business rules.
+2. Open `HahuEvents.slnx` in Visual Studio.
 
-| File | Responsibility |
-|---|---|
-| `AuthService.cs` | Authenticate users and validate account access |
-| `OrganizerService.cs` | Manage organizer accounts |
-| `EventService.cs` | Create, update, publish, cancel, and retrieve events |
-| `RegistrationService.cs` | Register participants and manage cancellations |
-| `AttendanceService.cs` | Record attendance for registered participants |
-| `ReportService.cs` | Generate administrator and organizer reports |
-| `SettingsService.cs` | Manage system settings |
-| `InMemoryDataStore.cs` | Temporary shared data storage for Phase 1 |
+3. Set `HahuEvents.Desktop` as the startup project.
 
-Services should be called by forms rather than placing all business logic directly inside button-click event handlers.
+4. Run the project.
 
-`InMemoryDataStore.cs` is intended for the initial desktop phase. In Phase 2, the application can move to API-backed services and persistent database storage.
+The desktop project currently stores users and event data in memory. Data entered during a desktop session is not persisted after the application closes.
 
-## 6. Helpers — Reusable Utilities
+### Desktop Accounts
 
-The `Helpers/` folder contains reusable supporting classes.
+The desktop authentication service includes these sample accounts:
 
-| File | Responsibility |
-|---|---|
-| `ValidationHelper.cs` | Validate required fields, email, phone, dates, and capacity |
-| `SessionManager.cs` | Track the currently authenticated user |
-| `FormNavigationHelper.cs` | Centralize navigation between forms when useful |
-| `UiMessageHelper.cs` | Standardize success, warning, and error messages |
+| Role | Username | Password |
+|---|---|---|
+| Administrator | `admin` | `123` |
+| Organizer | `organizer` | `123` |
 
-Helpers should contain reusable functionality rather than duplicate logic across multiple forms.
+Additional organizers can be registered through the desktop registration form.
 
-## 7. Program.cs — Application Entry Point
+### Run the API
 
-`Program.cs` initializes and starts the Windows Forms application.
+1. Update `ConnectionStrings:DefaultConnection` in `src/HahuEvents.BusinessApi/appsettings.json` if needed.
 
-### Responsibilities
+2. Apply the existing migrations:
 
-- Configure and initialize the application.
-- Start the Windows Forms message loop.
-- Open `LoginForm` as the initial screen.
-- Allow the authentication flow to select the appropriate dashboard after successful login.
+   ```powershell
+   dotnet ef database update --project src/HahuEvents.Data --startup-project src/HahuEvents.BusinessApi
+   ```
 
-### Expected application flow
+3. Start the API:
 
-```text
-Program.cs
-    |
-    v
-LoginForm
-    |
-    v
-AuthService
-    |
-    v
-Validate Credentials and Role
-    |
-    +-------------------------+
-    |                         |
-    v                         v
-Administrator             Organizer
-    |                         |
-    v                         v
-AdminDashboardForm      OrganizerDashboardForm
-```
+   ```powershell
+   dotnet run --project src/HahuEvents.BusinessApi
+   ```
 
-The application must enforce authentication and role permissions through its logic, not merely by hiding navigation buttons.
+The API uses the `Server=localhost;Database=HahuEventsDb;Trusted_Connection=True;TrustServerCertificate=True` local SQL Server connection configured in `appsettings.json`. Update it for your SQL Server instance before running migrations or the API.
 
+OpenAPI is enabled in the Development environment.
 
-instructions:
-- Use the develop branch as the integration branch.
-- Do not rename shared models or enum values without agreement.
-- Create a separate feature branch for each task.
-- Do not commit directly to main.
-- Build and test before opening a pull request.
-- Follow the approved Figma designs and business rules.
+## Development
+
+The solution contains three projects:
+
+- `HahuEvents.Desktop` provides the Windows Forms interface and in-memory services.
+- `HahuEvents.BusinessApi` provides the ASP.NET Core host and controller project.
+- `HahuEvents.Data` provides the EF Core context, entities, configuration, and migrations.
+
+When changing models or database relationships, update the EF Core entities and create a migration through the API startup project.
+
+## Business Rules
+
+The current business rules for events and registration are documented in [`src/HahuEvents.Desktop/doc/business-rules.md`](src/HahuEvents.Desktop/doc/business-rules.md).
