@@ -1,0 +1,22 @@
+﻿using Azure;
+using HahuEvents.Data.Entities;
+
+namespace HahuEvents.BusinessApi.Interfaces.Repositories;
+
+//This interface defines which database 
+//    operations are available without exposing EF Core 
+//    implementation details to the Service Layer.
+public interface IEventRepository
+{
+    Task<List<Event>> GetAllAsync();
+
+    Task<Event?> GetByIdAsync(int id);
+
+    Task AddAsync(Event newEvent);
+
+    Task UpdateAsync(Event existingEvent);
+
+    Task DeleteAsync(Event existingEvent);
+
+    Task<bool> ExistsAsync(int id);
+}
