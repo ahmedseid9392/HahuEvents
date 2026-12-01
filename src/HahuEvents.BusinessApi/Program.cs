@@ -1,3 +1,6 @@
+using HahuEvents.BusinessApi.Interfaces;
+using HahuEvents.BusinessApi.Interfaces.Services;
+using HahuEvents.BusinessApi.Services;
 using HahuEvents.Data.Context;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +14,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
-
+//add repository and service to the service collection for dependency injection
+builder.Services.AddScoped<IEventRepository, EventRepository>();
+builder.Services.AddScoped<IEventService, EventService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

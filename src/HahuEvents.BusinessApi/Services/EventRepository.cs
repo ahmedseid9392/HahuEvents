@@ -1,11 +1,11 @@
-﻿using HahuEvents.BusinessApi.Interfaces.Repositories;
+﻿using HahuEvents.BusinessApi.Interfaces;
 using HahuEvents.Data.Context;
 using HahuEvents.Data.Entities;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
-namespace HahuEvents.BusinessApi.Repositories;
+namespace HahuEvents.BusinessApi.Services;
 
 public class EventRepository : IEventRepository
 {

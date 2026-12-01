@@ -1,7 +1,7 @@
 ﻿using Azure;
 using HahuEvents.Data.Entities;
 
-namespace HahuEvents.BusinessApi.Interfaces.Repositories;
+namespace HahuEvents.BusinessApi.Interfaces;
 
 //This interface defines which database 
 //    operations are available without exposing EF Core 

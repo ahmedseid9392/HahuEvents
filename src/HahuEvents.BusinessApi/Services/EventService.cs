@@ -1,4 +1,4 @@
-﻿using HahuEvents.BusinessApi.Interfaces.Repositories;
+﻿using HahuEvents.BusinessApi.Interfaces;
 using HahuEvents.BusinessApi.Interfaces.Services;
 using HahuEvents.Data.Entities;
 
