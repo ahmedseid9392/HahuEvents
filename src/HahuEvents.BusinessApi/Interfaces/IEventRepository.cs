@@ -19,4 +19,5 @@ public interface IEventRepository
     Task DeleteAsync(Event existingEvent);
 
     Task<bool> ExistsAsync(int id);
+    Task<bool> OrganizerExistsAsync(int organizerId);
 }

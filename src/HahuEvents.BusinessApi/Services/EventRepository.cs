@@ -53,4 +53,12 @@ public class EventRepository : IEventRepository
     {
         return await _context.Events.AnyAsync(e => e.Id == id);
     }
+
+    public async Task<bool> OrganizerExistsAsync(int organizerId)
+    {
+        return await _context.Users.AnyAsync(u =>
+            u.Id == organizerId &&
+            u.Role == "Organizer" &&
+            u.IsActive);
+    }
 }

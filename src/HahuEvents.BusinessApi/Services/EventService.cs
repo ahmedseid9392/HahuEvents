@@ -1,5 +1,5 @@
-﻿using HahuEvents.BusinessApi.Interfaces;
-using HahuEvents.BusinessApi.Interfaces.Services;
+﻿using HahuEvents.BusinessApi.DTOs;
+using HahuEvents.BusinessApi.Interfaces;
 using HahuEvents.Data.Entities;
 
 namespace HahuEvents.BusinessApi.Services;
@@ -13,60 +13,77 @@ public class EventService : IEventService
         _repository = repository;
     }
 
-    public async Task<List<Event>> GetAllAsync()
+    public async Task<List<EventResponseDto>> GetAllAsync()
     {
-        return await _repository.GetAllAsync();
+        var events = await _repository.GetAllAsync();
+
+        return events.Select(MapToResponse).ToList();
     }
 
-    public async Task<Event?> GetByIdAsync(int id)
+    public async Task<EventResponseDto?> GetByIdAsync(int id)
     {
         if (id <= 0)
             throw new ArgumentException("Invalid event ID.");
 
-        return await _repository.GetByIdAsync(id);
+        var existingEvent = await _repository.GetByIdAsync(id);
+
+        return existingEvent == null
+            ? null
+            : MapToResponse(existingEvent);
     }
 
-    public async Task<Event> CreateAsync(Event newEvent)
+    public async Task<EventResponseDto> CreateAsync(CreateEventDto dto)
     {
-        if (string.IsNullOrWhiteSpace(newEvent.Title))
-            throw new ArgumentException("Event title is required.");
+        ValidateEvent(dto.Title, dto.EventDate, dto.Capacity);
 
-        if (newEvent.EventDate <= DateTime.UtcNow)
-            throw new ArgumentException("Event date must be in the future.");
+        if (string.IsNullOrWhiteSpace(dto.Location))
+            throw new ArgumentException("Event location is required.");
 
-        if (newEvent.Capacity <= 0)
-            throw new ArgumentException("Event capacity must be greater than zero.");
+        if (!await _repository.OrganizerExistsAsync(dto.OrganizerId))
+            throw new ArgumentException("Invalid or inactive organizer.");
 
-        if (!await _repository.ExistsAsync(newEvent.OrganizerId))
+        var newEvent = new Event
         {
-            // This checks an event ID, not an organizer ID.
-            // We'll correct this when adding the organizer lookup.
-        }
+            Title = dto.Title.Trim(),
+            Description = dto.Description,
+            EventDate = dto.EventDate,
+            Location = dto.Location.Trim(),
+            Capacity = dto.Capacity,
+            OrganizerId = dto.OrganizerId,
+            Status = "Draft"
+        };
 
         await _repository.AddAsync(newEvent);
 
-        return newEvent;
+        return MapToResponse(newEvent);
     }
 
-    public async Task<bool> UpdateAsync(int id, Event updatedEvent)
+    public async Task<bool> UpdateAsync(int id, UpdateEventDto dto)
     {
+        if (id <= 0)
+            throw new ArgumentException("Invalid event ID.");
+
         var existingEvent = await _repository.GetByIdAsync(id);
 
         if (existingEvent == null)
             return false;
 
-        if (string.IsNullOrWhiteSpace(updatedEvent.Title))
-            throw new ArgumentException("Event title is required.");
+        ValidateEvent(dto.Title, dto.EventDate, dto.Capacity);
 
-        if (updatedEvent.Capacity <= 0)
-            throw new ArgumentException("Event capacity must be greater than zero.");
+        if (string.IsNullOrWhiteSpace(dto.Location))
+            throw new ArgumentException("Event location is required.");
 
-        existingEvent.Title = updatedEvent.Title;
-        existingEvent.Description = updatedEvent.Description;
-        existingEvent.EventDate = updatedEvent.EventDate;
-        existingEvent.Location = updatedEvent.Location;
-        existingEvent.Capacity = updatedEvent.Capacity;
-        existingEvent.Status = updatedEvent.Status;
+        var validStatuses = new[] { "Draft", "Published", "Cancelled" };
+
+        if (!validStatuses.Contains(dto.Status))
+            throw new ArgumentException("Invalid event status.");
+
+        existingEvent.Title = dto.Title.Trim();
+        existingEvent.Description = dto.Description;
+        existingEvent.EventDate = dto.EventDate;
+        existingEvent.Location = dto.Location.Trim();
+        existingEvent.Capacity = dto.Capacity;
+        existingEvent.Status = dto.Status;
 
         await _repository.UpdateAsync(existingEvent);
 
@@ -75,6 +92,9 @@ public class EventService : IEventService
 
     public async Task<bool> DeleteAsync(int id)
     {
+        if (id <= 0)
+            throw new ArgumentException("Invalid event ID.");
+
         var existingEvent = await _repository.GetByIdAsync(id);
 
         if (existingEvent == null)
@@ -83,5 +103,36 @@ public class EventService : IEventService
         await _repository.DeleteAsync(existingEvent);
 
         return true;
+    }
+
+    private static void ValidateEvent(
+        string title,
+        DateTime eventDate,
+        int capacity)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+            throw new ArgumentException("Event title is required.");
+
+        if (eventDate <= DateTime.UtcNow)
+            throw new ArgumentException("Event date must be in the future.");
+
+        if (capacity <= 0)
+            throw new ArgumentException(
+                "Event capacity must be greater than zero.");
+    }
+
+    private static EventResponseDto MapToResponse(Event eventEntity)
+    {
+        return new EventResponseDto
+        {
+            Id = eventEntity.Id,
+            Title = eventEntity.Title,
+            Description = eventEntity.Description,
+            EventDate = eventEntity.EventDate,
+            Location = eventEntity.Location,
+            Capacity = eventEntity.Capacity,
+            Status = eventEntity.Status,
+            OrganizerId = eventEntity.OrganizerId
+        };
     }
 }
