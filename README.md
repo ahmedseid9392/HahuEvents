@@ -12,6 +12,27 @@ HahuEvents is an event registration management application for administrators an
 - Administrator and organizer dashboards
 - Entity Framework Core entities and migrations for SQL Server
 
+## Implementation Roadmap
+
+The following GitHub issues track planned integration, feature, validation, testing, and documentation work:
+
+1. [Connect WinForms Desktop to Business API](https://github.com/ahmedseid9392/HahuEvents/issues/16)
+2. [Implement User Authentication](https://github.com/ahmedseid9392/HahuEvents/issues/17)
+3. [Implement Role-Based Authorization](https://github.com/ahmedseid9392/HahuEvents/issues/18)
+4. [Implement Admin Dashboard and Overview](https://github.com/ahmedseid9392/HahuEvents/issues/19)
+5. [Implement Admin Organizer Management](https://github.com/ahmedseid9392/HahuEvents/issues/20)
+6. [Implement Organizer Event Management](https://github.com/ahmedseid9392/HahuEvents/issues/15)
+7. [Implement Admin All-Events Management and Filters](https://github.com/ahmedseid9392/HahuEvents/issues/21)
+8. [Implement Participant Management](https://github.com/ahmedseid9392/HahuEvents/issues/22)
+9. [Implement Event Registration Management](https://github.com/ahmedseid9392/HahuEvents/issues/14)
+10. [Implement Attendance Management](https://github.com/ahmedseid9392/HahuEvents/issues/23)
+11. [Implement Reports and Statistics](https://github.com/ahmedseid9392/HahuEvents/issues/24)
+12. [Implement User Profile and Settings](https://github.com/ahmedseid9392/HahuEvents/issues/25)
+13. [Improve API and Desktop Validation](https://github.com/ahmedseid9392/HahuEvents/issues/26)
+14. [Perform Integration Testing and Final Validation](https://github.com/ahmedseid9392/HahuEvents/issues/27)
+15. [Prepare Final Documentation and Deployment Guide](https://github.com/ahmedseid9392/HahuEvents/issues/28)
+16. [Improve Desktop UI/UX Consistency](https://github.com/ahmedseid9392/HahuEvents/issues/29)
+
 ## Project Structure
 
 ```text
