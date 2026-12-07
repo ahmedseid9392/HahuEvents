@@ -1,33 +1,25 @@
-﻿
-using System;
-using System.Windows.Forms;
-using HahuEvents.Desktop.Models;
+﻿using HahuEvents.Desktop.Models;
 
 namespace HahuEvents.Desktop.Forms
 {
     public partial class OrganizerEventForm : Form
     {
         private readonly int _organizerId;
-        private readonly Event? _existingEvent;
+        private readonly EventDto? _existingEvent;
 
-        public Event? SavedEvent { get; private set; }
+        public EventDto? SavedEvent { get; private set; }
+        public bool IsUpdate => _existingEvent != null;
 
-        // Required for the Visual Studio Designer.
         public OrganizerEventForm()
         {
             InitializeComponent();
             ConfigureForm();
         }
 
-        public OrganizerEventForm(int organizerId, Event? existingEvent = null)
-            : this()
+        public OrganizerEventForm(int organizerId, EventDto? existingEvent = null) : this()
         {
             if (organizerId <= 0)
-            {
-                throw new ArgumentException(
-                    "A valid organizer ID is required.",
-                    nameof(organizerId));
-            }
+                throw new ArgumentException("A valid organizer ID is required.", nameof(organizerId));
 
             _organizerId = organizerId;
             _existingEvent = existingEvent;
@@ -35,23 +27,14 @@ namespace HahuEvents.Desktop.Forms
             if (existingEvent != null)
             {
                 if (existingEvent.OrganizerId != _organizerId)
-                {
-                    throw new UnauthorizedAccessException(
-                        "You can only edit your own events.");
-                }
-
+                    throw new UnauthorizedAccessException("You can only edit your own events.");
                 LoadEventDetails(existingEvent);
             }
         }
 
         private void ConfigureForm()
         {
-            cmbEventStatus.Items.AddRange(new object[]
-            {
-                "Draft",
-                "Published"
-            });
-
+            cmbEventStatus.Items.AddRange(new object[] { "Draft", "Published", "Cancelled" });
             cmbEventStatus.SelectedIndex = 0;
             dtpEventDate.Format = DateTimePickerFormat.Custom;
             dtpEventDate.CustomFormat = "dd/MM/yyyy HH:mm";
@@ -65,7 +48,7 @@ namespace HahuEvents.Desktop.Forms
             }
         }
 
-        private void LoadEventDetails(Event existingEvent)
+        private void LoadEventDetails(EventDto existingEvent)
         {
             Text = "Edit Event";
             lblFormTitle.Text = "Edit Event";
@@ -74,22 +57,9 @@ namespace HahuEvents.Desktop.Forms
             txtEventTitle.Text = existingEvent.Title;
             txtDescription.Text = existingEvent.Description;
             txtLocation.Text = existingEvent.Location;
-            nudCapacity.Value = Math.Max(
-                nudCapacity.Minimum,
-                Math.Min(nudCapacity.Maximum, existingEvent.Capacity));
-
-            dtpEventDate.Value = existingEvent.Date;
-
-            cmbEventStatus.SelectedItem =
-                existingEvent.Status.ToString();
-
-            // Keep cancelled events from being accidentally republished.
-            if (existingEvent.Status == EventStatus.Cancelled)
-            {
-                cmbEventStatus.Items.Add("Cancelled");
-                cmbEventStatus.SelectedItem = "Cancelled";
-                cmbEventStatus.Enabled = false;
-            }
+            nudCapacity.Value = Math.Max(nudCapacity.Minimum, Math.Min(nudCapacity.Maximum, existingEvent.Capacity));
+            dtpEventDate.Value = existingEvent.EventDate == default ? DateTime.Now.AddDays(1) : existingEvent.EventDate;
+            cmbEventStatus.SelectedItem = string.IsNullOrWhiteSpace(existingEvent.Status) ? "Draft" : existingEvent.Status;
         }
 
         private void btnSaveEvent_Click(object sender, EventArgs e)
@@ -112,10 +82,9 @@ namespace HahuEvents.Desktop.Forms
                 return;
             }
 
-            if (nudCapacity.Value < 1)
+            if (dtpEventDate.Value <= DateTime.Now)
             {
-                MessageBox.Show("Capacity must be greater than zero.");
-                nudCapacity.Focus();
+                MessageBox.Show("Event date must be in the future.");
                 return;
             }
 
@@ -125,40 +94,17 @@ namespace HahuEvents.Desktop.Forms
                 return;
             }
 
-            EventStatus status = Enum.Parse<EventStatus>(selectedStatus);
-
-            // Do not allow this form to change event ownership.
-            if (_existingEvent != null &&
-                _existingEvent.OrganizerId != _organizerId)
+            SavedEvent = new EventDto
             {
-                MessageBox.Show(
-                    "You cannot edit another organizer's event.");
-                return;
-            }
-
-            Event result = _existingEvent ?? new Event
-            {
-                OrganizerId = _organizerId
+                Id = _existingEvent?.Id ?? 0,
+                OrganizerId = _organizerId,
+                Title = title,
+                Description = description,
+                EventDate = dtpEventDate.Value,
+                Location = location,
+                Capacity = (int)nudCapacity.Value,
+                Status = selectedStatus
             };
-
-            // The event owner is assigned from the authenticated organizer.
-            result.OrganizerId = _organizerId;
-            result.Title = title;
-            result.Description = description;
-            result.Date = dtpEventDate.Value;
-            result.Location = location;
-            result.Capacity = (int)nudCapacity.Value;
-            result.Status = status;
-
-            SavedEvent = result;
-
-            MessageBox.Show(
-                _existingEvent == null
-                    ? "Event created successfully."
-                    : "Event updated successfully.",
-                "HahuEvents",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
 
             DialogResult = DialogResult.OK;
             Close();
@@ -170,11 +116,8 @@ namespace HahuEvents.Desktop.Forms
             txtDescription.Clear();
             txtLocation.Clear();
             nudCapacity.Value = 1;
-            dtpEventDate.Value = DateTime.Now;
-
-            if (cmbEventStatus.Items.Count > 0)
-                cmbEventStatus.SelectedIndex = 0;
-
+            dtpEventDate.Value = DateTime.Now.AddDays(1);
+            if (cmbEventStatus.Items.Count > 0) cmbEventStatus.SelectedIndex = 0;
             txtEventTitle.Focus();
         }
 

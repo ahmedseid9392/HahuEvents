@@ -1,4 +1,4 @@
-
+﻿
 namespace HahuEvents.Desktop.Forms
 {
     partial class OrganizerDashboardForm
@@ -467,43 +467,43 @@ namespace HahuEvents.Desktop.Forms
             // dataGridViewTextBoxColumn1
             // 
             dataGridViewTextBoxColumn1.HeaderText = "Event ID";
-            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.Name = "EventId";
             dataGridViewTextBoxColumn1.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn2
             // 
             dataGridViewTextBoxColumn2.HeaderText = "Event Title";
-            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.Name = "EventTitle";
             dataGridViewTextBoxColumn2.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn3
             // 
             dataGridViewTextBoxColumn3.HeaderText = "Event Date";
-            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.Name = "EventDate";
             dataGridViewTextBoxColumn3.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn4
             // 
             dataGridViewTextBoxColumn4.HeaderText = "Location";
-            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            dataGridViewTextBoxColumn4.Name = "Location";
             dataGridViewTextBoxColumn4.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn5
             // 
             dataGridViewTextBoxColumn5.HeaderText = "Capacity";
-            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            dataGridViewTextBoxColumn5.Name = "Capacity";
             dataGridViewTextBoxColumn5.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn6
             // 
             dataGridViewTextBoxColumn6.HeaderText = "Registered";
-            dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
+            dataGridViewTextBoxColumn6.Name = "Registered";
             dataGridViewTextBoxColumn6.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn7
             // 
             dataGridViewTextBoxColumn7.HeaderText = "Status";
-            dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
+            dataGridViewTextBoxColumn7.Name = "Status";
             dataGridViewTextBoxColumn7.ReadOnly = true;
             // 
             // pnlRegistrations
@@ -658,7 +658,6 @@ namespace HahuEvents.Desktop.Forms
             btnMarkPresent.Name = "btnMarkPresent";
             btnMarkPresent.Size = new Size(115, 36);
             btnMarkPresent.TabIndex = 4;
-            btnMarkPresent.Tag = Models.AttendanceStatus.Present;
             btnMarkPresent.Text = "Mark Present";
             btnMarkPresent.UseVisualStyleBackColor = false;
             btnMarkPresent.Click += SetSelectedAttendance_Click;
@@ -672,7 +671,6 @@ namespace HahuEvents.Desktop.Forms
             btnMarkAbsent.Name = "btnMarkAbsent";
             btnMarkAbsent.Size = new Size(115, 36);
             btnMarkAbsent.TabIndex = 5;
-            btnMarkAbsent.Tag = Models.AttendanceStatus.Absent;
             btnMarkAbsent.Text = "Mark Absent";
             btnMarkAbsent.UseVisualStyleBackColor = false;
             btnMarkAbsent.Click += SetSelectedAttendance_Click;
@@ -686,7 +684,6 @@ namespace HahuEvents.Desktop.Forms
             btnClearAttendance.Name = "btnClearAttendance";
             btnClearAttendance.Size = new Size(100, 36);
             btnClearAttendance.TabIndex = 6;
-            btnClearAttendance.Tag = Models.AttendanceStatus.NotMarked;
             btnClearAttendance.Text = "Clear Mark";
             btnClearAttendance.UseVisualStyleBackColor = false;
             btnClearAttendance.Click += SetSelectedAttendance_Click;
@@ -1018,3 +1015,5 @@ namespace HahuEvents.Desktop.Forms
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn22;
     }
 }
+
+

@@ -1,22 +1,20 @@
-﻿
-using System;
-using System.Windows.Forms;
-using HahuEvents.Desktop.Services;
+﻿using HahuEvents.Desktop.Services;
 
 namespace HahuEvents.Desktop.Forms
 {
     public partial class LoginForm : Form
     {
-        public LoginForm()
+        private readonly EventApiService _eventApiService;
+
+        public LoginForm(EventApiService eventApiService)
         {
+            _eventApiService = eventApiService;
             InitializeComponent();
         }
 
-        private void chkShowPassword_CheckedChanged(
-            object sender, EventArgs e)
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
-            txtPassword.UseSystemPasswordChar =
-                !chkShowPassword.Checked;
+            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -24,52 +22,30 @@ namespace HahuEvents.Desktop.Forms
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
-            if (!AuthService.Login(
-                username, password, out string message))
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show(
-                    message, "Login Failed",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                MessageBox.Show("Enter username and password.", "Login Failed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             Hide();
-
             try
             {
-                if (AuthService.CurrentUser.Role ==
-                    HahuEvents.Desktop.Models.UserRole.Administrator)
-                {
-                    using var dashboard =
-                        new AdminDashboardForm();
-
-                    dashboard.ShowDialog();
-                }
-                else
-                {
-                    using var dashboard =
-                        new OrganizerDashboardForm();
-
-                    dashboard.CurrentOrganizerId =
-                        AuthService.CurrentUser.Id;
-
-                    dashboard.ShowDialog();
-                }
+                using var dashboard = new OrganizerDashboardForm(_eventApiService);
+                dashboard.CurrentOrganizerId = 1;
+                dashboard.ShowDialog();
             }
             finally
             {
-                AuthService.Logout();
                 txtPassword.Clear();
                 Show();
             }
         }
 
-        private void btnOpenRegister_Click(
-            object sender, EventArgs e)
+        private void btnOpenRegister_Click(object sender, EventArgs e)
         {
             using var registerForm = new RegisterForm();
-
             Hide();
             registerForm.ShowDialog();
             Show();

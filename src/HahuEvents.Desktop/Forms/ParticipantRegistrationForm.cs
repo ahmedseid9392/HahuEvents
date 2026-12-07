@@ -1,7 +1,4 @@
-using System.Net.Mail;
-using HahuEvents.Desktop.Models;
-
-namespace HahuEvents.Desktop.Forms
+﻿namespace HahuEvents.Desktop.Forms
 {
     public sealed partial class ParticipantRegistrationForm : Form
     {
@@ -9,51 +6,23 @@ namespace HahuEvents.Desktop.Forms
         public string Email => txtEmail.Text.Trim();
         public string Phone => txtPhone.Text.Trim();
 
-        public ParticipantRegistrationForm(Event eventItem)
+        public ParticipantRegistrationForm(string eventTitle)
         {
-            ArgumentNullException.ThrowIfNull(eventItem);
-
             InitializeComponent();
-            lblEventTitle.Text = $"Register for: {eventItem.Title}";
+            lblEventTitle.Text = $"Register for: {eventTitle}";
         }
 
         private void RegisterButton_Click(object? sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(ParticipantName))
+            if (string.IsNullOrWhiteSpace(ParticipantName) || string.IsNullOrWhiteSpace(Email))
             {
-                ShowValidationMessage("Enter the participant's name.", txtFullName);
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(Email))
-            {
-                ShowValidationMessage("Enter the participant's email.", txtEmail);
-                return;
-            }
-
-            try
-            {
-                _ = new MailAddress(Email);
-            }
-            catch (FormatException)
-            {
-                ShowValidationMessage("Enter a valid email address.", txtEmail);
+                MessageBox.Show(this, "Name and email are required.", "Registration",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             DialogResult = DialogResult.OK;
             Close();
-        }
-
-        private void ShowValidationMessage(string message, Control control)
-        {
-            MessageBox.Show(
-                this,
-                message,
-                "Registration",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning);
-            control.Focus();
         }
     }
 }
