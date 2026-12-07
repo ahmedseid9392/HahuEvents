@@ -4,9 +4,47 @@ namespace HahuEvents.Desktop.Forms
 {
     public partial class AdminDashboardForm : Form
     {
+        private readonly AuthApiService? _authApiService;
+
         public AdminDashboardForm()
         {
             InitializeComponent();
+        }
+
+        public AdminDashboardForm(AuthApiService authApiService)
+            : this()
+        {
+            _authApiService = authApiService;
+
+            var logoutButton = new Button
+            {
+                Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom,
+                FlatStyle = FlatStyle.Flat,
+                ForeColor = Color.Firebrick,
+                Location = new Point(10, 480),
+                Name = "btnLogout",
+                Size = new Size(172, 30),
+                Text = "Logout",
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+            logoutButton.Click += btnLogout_Click;
+            pnlSidebar.Controls.Add(logoutButton);
+            FormClosed += (_, _) => _authApiService.Logout();
+        }
+
+        private void btnLogout_Click(object? sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                _authApiService?.Logout();
+                Close();
+            }
         }
 
         private void AdminDashboardForm_Load(object sender, EventArgs e) { }

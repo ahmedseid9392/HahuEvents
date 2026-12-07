@@ -10,8 +10,11 @@ internal static class Program
     {
         ApplicationConfiguration.Initialize();
 
-        var apiClient = new ApiClient("https://localhost:7218/");
+        var apiBaseUrl = Environment.GetEnvironmentVariable("HAHUEVENTS_API_URL")
+            ?? "https://localhost:7218/";
+        var apiClient = new ApiClient(apiBaseUrl);
+        var authApiService = new AuthApiService(apiClient);
         var eventApiService = new EventApiService(apiClient);
-        Application.Run(new OrganizerDashboardForm(eventApiService));
+        Application.Run(new LoginForm(authApiService, eventApiService));
     }
 }

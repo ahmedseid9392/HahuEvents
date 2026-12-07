@@ -59,6 +59,5 @@ namespace HahuEvents.Desktop.Properties {
                 resourceCulture = value;
             }
         }
-        
     }
 }

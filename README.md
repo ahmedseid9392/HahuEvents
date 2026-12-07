@@ -85,22 +85,15 @@ HahuEvents/
 
 2. Open `HahuEvents.slnx` in Visual Studio.
 
-3. Set `HahuEvents.Desktop` as the startup project.
+3. Configure and start the API as described below.
 
-4. Run the project.
+4. Set `HahuEvents.Desktop` as the startup project and run it.
 
-The desktop project currently stores users and event data in memory. Data entered during a desktop session is not persisted after the application closes.
+The Desktop app authenticates through the API. Organizer registration creates an API account, and signing out clears the in-memory bearer token.
 
 ### Desktop Accounts
 
-The desktop authentication service includes these sample accounts:
-
-| Role | Username | Password |
-|---|---|---|
-| Administrator | `admin` | `123` |
-| Organizer | `organizer` | `123` |
-
-Additional organizers can be registered through the desktop registration form.
+There are no hard-coded accounts or passwords. Organizers can register from the login screen. The API can seed an Administrator account using the secret configuration described below.
 
 ### Run the API
 
@@ -112,7 +105,28 @@ Additional organizers can be registered through the desktop registration form.
    dotnet ef database update --project src/HahuEvents.Data --startup-project src/HahuEvents.BusinessApi
    ```
 
-3. Start the API:
+3. If User Secrets has not been initialized for the API project, run this once:
+
+   ```powershell
+   dotnet user-secrets init --project src/HahuEvents.BusinessApi
+   ```
+
+4. Configure the JWT signing key and choose a strong administrator password:
+
+   ```powershell
+   $bytes = New-Object byte[] 32
+   $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+   $rng.GetBytes($bytes)
+   $key = [Convert]::ToBase64String($bytes)
+   dotnet user-secrets set "Jwt:SigningKey" $key --project src/HahuEvents.BusinessApi
+   $adminPassword = Read-Host "Choose a strong admin password"
+   dotnet user-secrets set "AdminSeed:Password" $adminPassword --project src/HahuEvents.BusinessApi
+   Remove-Variable adminPassword
+   ```
+
+   The seed uses username `admin` and full name `HahuEvents Administrator`. On startup, the API creates this account if the username does not already exist. Its password is hashed before it is stored. Keep the seed password private and do not commit it.
+
+5. Start the API:
 
    ```powershell
    dotnet run --project src/HahuEvents.BusinessApi

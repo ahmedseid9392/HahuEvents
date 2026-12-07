@@ -1,9 +1,17 @@
-﻿namespace HahuEvents.Desktop.Forms
+﻿using HahuEvents.Desktop.Models;
+using HahuEvents.Desktop.Services;
+
+namespace HahuEvents.Desktop.Forms
 {
     public partial class RegisterForm : Form
     {
-        public RegisterForm()
+        private readonly AuthApiService _authApiService;
+
+        public AuthResponseDto? Authentication { get; private set; }
+
+        public RegisterForm(AuthApiService authApiService)
         {
+            _authApiService = authApiService;
             InitializeComponent();
         }
 
@@ -14,7 +22,7 @@
             txtConfirmPassword.UseSystemPasswordChar = !show;
         }
 
-        private void btnRegister_Click(object sender, EventArgs e)
+        private async void btnRegister_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
                 string.IsNullOrWhiteSpace(txtUsername.Text) ||
@@ -32,10 +40,35 @@
                 return;
             }
 
-            MessageBox.Show("Registration is not connected to the API yet.", "HahuEvents",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-            DialogResult = DialogResult.OK;
-            Close();
+            if (txtPassword.Text.Length < 8)
+            {
+                MessageBox.Show(
+                    "Password must be at least 8 characters long.",
+                    "Registration Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            btnRegister.Enabled = false;
+            try
+            {
+                Authentication = await _authApiService.RegisterOrganizerAsync(
+                    txtFullName.Text.Trim(),
+                    txtUsername.Text.Trim(),
+                    txtPassword.Text);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Registration Failed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                btnRegister.Enabled = true;
+            }
         }
 
         private void btnBackToLogin_Click(object sender, EventArgs e)

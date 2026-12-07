@@ -1,6 +1,28 @@
 @HahuEvents.BusinessApi_HostAddress = http://localhost:5231
 
-GET {{HahuEvents.BusinessApi_HostAddress}}/weatherforecast/
+### Register an organizer
+POST {{HahuEvents.BusinessApi_HostAddress}}/api/auth/organizers/register
+Content-Type: application/json
+
+{
+  "fullName": "Alex Organizer",
+  "username": "alex.organizer",
+  "password": "ChangeThisPassword123!"
+}
+
+### Log in
+# @name login
+POST {{HahuEvents.BusinessApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "alex.organizer",
+  "password": "ChangeThisPassword123!"
+}
+
+### Get the authenticated user's details
+GET {{HahuEvents.BusinessApi_HostAddress}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.accessToken}}
 Accept: application/json
 
 ###

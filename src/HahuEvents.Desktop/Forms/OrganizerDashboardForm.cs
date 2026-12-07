@@ -7,17 +7,22 @@ namespace HahuEvents.Desktop.Forms
     public partial class OrganizerDashboardForm : Form
     {
         private readonly EventApiService _eventApiService;
+        private readonly AuthApiService _authApiService;
         private List<EventDto> _organizerEvents = new();
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public int CurrentOrganizerId { get; set; } = 1;
+        public int CurrentOrganizerId { get; set; }
 
-        public OrganizerDashboardForm(EventApiService eventApiService)
+        public OrganizerDashboardForm(
+            EventApiService eventApiService,
+            AuthApiService authApiService)
         {
             InitializeComponent();
             _eventApiService = eventApiService;
+            _authApiService = authApiService;
             ConfigureDashboardAppearance();
             Load += OrganizerDashboardForm_Load;
+            FormClosed += (_, _) => _authApiService.Logout();
             dgvMyEvents.CellDoubleClick += dgvMyEvents_CellDoubleClick;
 
             cmbStatusFilter.Items.AddRange(new object[] { "All", "Draft", "Published", "Cancelled" });
@@ -37,7 +42,15 @@ namespace HahuEvents.Desktop.Forms
         private async Task LoadOrganizerEventsAsync()
         {
             dgvMyEvents.Rows.Clear();
-            if (CurrentOrganizerId <= 0) CurrentOrganizerId = 1;
+            if (CurrentOrganizerId <= 0)
+            {
+                MessageBox.Show(
+                    "The authenticated organizer ID is invalid.",
+                    "Account Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
 
             try
             {
@@ -174,7 +187,15 @@ namespace HahuEvents.Desktop.Forms
 
         private async void btnCreateEvent_Click(object sender, EventArgs e)
         {
-            if (CurrentOrganizerId <= 0) CurrentOrganizerId = 1;
+            if (CurrentOrganizerId <= 0)
+            {
+                MessageBox.Show(
+                    "The authenticated organizer ID is invalid.",
+                    "Account Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
 
             using var eventForm = new OrganizerEventForm(CurrentOrganizerId);
             if (eventForm.ShowDialog(this) != DialogResult.OK || eventForm.SavedEvent is not EventDto savedEvent)
@@ -293,7 +314,11 @@ namespace HahuEvents.Desktop.Forms
         {
             DialogResult result = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (result == DialogResult.Yes) Close();
+            if (result == DialogResult.Yes)
+            {
+                _authApiService.Logout();
+                Close();
+            }
         }
 
         private void btnDashboard_Click(object sender, EventArgs e) => ShowDashboardView();

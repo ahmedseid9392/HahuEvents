@@ -1,13 +1,18 @@
-﻿using HahuEvents.Desktop.Services;
+﻿using HahuEvents.Desktop.Models;
+using HahuEvents.Desktop.Services;
 
 namespace HahuEvents.Desktop.Forms
 {
     public partial class LoginForm : Form
     {
+        private readonly AuthApiService _authApiService;
         private readonly EventApiService _eventApiService;
 
-        public LoginForm(EventApiService eventApiService)
+        public LoginForm(
+            AuthApiService authApiService,
+            EventApiService eventApiService)
         {
+            _authApiService = authApiService;
             _eventApiService = eventApiService;
             InitializeComponent();
         }
@@ -17,7 +22,7 @@ namespace HahuEvents.Desktop.Forms
             txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+        private async void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
@@ -29,26 +34,72 @@ namespace HahuEvents.Desktop.Forms
                 return;
             }
 
-            Hide();
+            btnLogin.Enabled = false;
             try
             {
-                using var dashboard = new OrganizerDashboardForm(_eventApiService);
-                dashboard.CurrentOrganizerId = 1;
-                dashboard.ShowDialog();
+                var authentication = await _authApiService.LoginAsync(username, password);
+                OpenDashboard(authentication);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Login Failed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
+                btnLogin.Enabled = true;
                 txtPassword.Clear();
-                Show();
             }
         }
 
         private void btnOpenRegister_Click(object sender, EventArgs e)
         {
-            using var registerForm = new RegisterForm();
+            using var registerForm = new RegisterForm(_authApiService);
+            if (registerForm.ShowDialog(this) == DialogResult.OK &&
+                registerForm.Authentication is AuthResponseDto authentication)
+            {
+                OpenDashboard(authentication);
+            }
+        }
+
+        private void OpenDashboard(AuthResponseDto authentication)
+        {
+            Form? dashboard = authentication.User.Role.Trim().ToUpperInvariant() switch
+            {
+                "ORGANIZER" => new OrganizerDashboardForm(
+                    _eventApiService,
+                    _authApiService)
+                {
+                    CurrentOrganizerId = authentication.User.Id
+                },
+                "ADMIN" or "ADMINISTRATOR" => new AdminDashboardForm(_authApiService),
+                _ => null
+            };
+
+            if (dashboard is null)
+            {
+                _authApiService.Logout();
+                MessageBox.Show(
+                    "This account does not have a supported desktop role.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
             Hide();
-            registerForm.ShowDialog();
-            Show();
+            try
+            {
+                using (dashboard)
+                    dashboard.ShowDialog(this);
+            }
+            finally
+            {
+                _authApiService.Logout();
+                txtPassword.Clear();
+                Show();
+                Activate();
+            }
         }
     }
 }
