@@ -1,6 +1,6 @@
 namespace HahuEvents.Desktop.Forms
 {
-    partial class allevent
+    partial class AllEventsForm
     {
         /// <summary>
         /// Required designer variable.
@@ -348,7 +348,7 @@ namespace HahuEvents.Desktop.Forms
             lblTitle.TabIndex = 0;
             lblTitle.Text = "All Events";
             // 
-            // allevent
+            // AllEventsForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -356,7 +356,7 @@ namespace HahuEvents.Desktop.Forms
             ClientSize = new Size(1034, 527);
             Controls.Add(pnlMain);
             Margin = new Padding(3, 2, 3, 2);
-            Name = "allevent";
+            Name = "AllEventsForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "All Events";
             pnlMain.ResumeLayout(false);

@@ -15,6 +15,10 @@ internal static class Program
         var apiClient = new ApiClient(apiBaseUrl);
         var authApiService = new AuthApiService(apiClient);
         var eventApiService = new EventApiService(apiClient);
-        Application.Run(new LoginForm(authApiService, eventApiService));
+        var registrationApiService = new RegistrationApiService(apiClient);
+        Application.Run(new LoginForm(
+            authApiService,
+            eventApiService,
+            registrationApiService));
     }
 }

@@ -1,5 +1,7 @@
-﻿using HahuEvents.BusinessApi.DTOs;
+﻿using System.Security.Claims;
+using HahuEvents.BusinessApi.DTOs;
 using HahuEvents.BusinessApi.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HahuEvents.BusinessApi.Controllers;
@@ -17,9 +19,31 @@ public class EventsController : ControllerBase
 
     // GET: api/events
     [HttpGet]
-    public async Task<ActionResult<List<EventResponseDto>>> GetAll()
+    public async Task<ActionResult<List<EventResponseDto>>> GetAll(
+        CancellationToken cancellationToken)
     {
-        var events = await _eventService.GetAllAsync();
+        var events = await _eventService.GetAllAsync(cancellationToken);
+        return Ok(events);
+    }
+
+    /// <summary>Returns events created by the authenticated organizer.</summary>
+    [Authorize(Roles = "Organizer")]
+    [HttpGet("mine")]
+    [ProducesResponseType(typeof(List<EventResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<List<EventResponseDto>>> GetMine(
+        CancellationToken cancellationToken)
+    {
+        if (!int.TryParse(
+            User.FindFirstValue(ClaimTypes.NameIdentifier),
+            out var organizerId))
+        {
+            return Unauthorized();
+        }
+
+        var events = await _eventService.GetByOrganizerAsync(
+            organizerId,
+            cancellationToken);
         return Ok(events);
     }
 

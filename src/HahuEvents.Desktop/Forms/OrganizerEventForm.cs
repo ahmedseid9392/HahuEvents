@@ -1,4 +1,4 @@
-﻿using HahuEvents.Desktop.Models;
+﻿using HahuEvents.Desktop.DTOs;
 
 namespace HahuEvents.Desktop.Forms
 {
@@ -52,7 +52,7 @@ namespace HahuEvents.Desktop.Forms
         {
             Text = "Edit Event";
             lblFormTitle.Text = "Edit Event";
-            btnSaveEvent.Text = "Save Changes";
+            btnSaveEvent.Text = "Update Event";
 
             txtEventTitle.Text = existingEvent.Title;
             txtDescription.Text = existingEvent.Description;

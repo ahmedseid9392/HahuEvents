@@ -1,4 +1,4 @@
-﻿using HahuEvents.Desktop.Models;
+﻿using HahuEvents.Desktop.DTOs;
 using HahuEvents.Desktop.Services;
 
 namespace HahuEvents.Desktop.Forms

@@ -1,5 +1,5 @@
 ﻿
-namespace HahuEvents.Desktop.Models;
+namespace HahuEvents.Desktop.DTOs;
 
 public class CreateEventDto
 {

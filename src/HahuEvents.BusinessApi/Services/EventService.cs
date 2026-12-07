@@ -13,11 +13,30 @@ public class EventService : IEventService
         _repository = repository;
     }
 
-    public async Task<List<EventResponseDto>> GetAllAsync()
+    public async Task<List<EventResponseDto>> GetAllAsync(
+        CancellationToken cancellationToken)
     {
-        var events = await _repository.GetAllAsync();
+        var events = await _repository.GetAllAsync(cancellationToken);
 
-        return events.Select(MapToResponse).ToList();
+        return events
+            .Select(item => MapToResponse(item.Event, item.RegistrationCount))
+            .ToList();
+    }
+
+    public async Task<List<EventResponseDto>> GetByOrganizerAsync(
+        int organizerId,
+        CancellationToken cancellationToken)
+    {
+        if (organizerId <= 0)
+            throw new ArgumentException("Invalid organizer ID.");
+
+        var events = await _repository.GetByOrganizerAsync(
+            organizerId,
+            cancellationToken);
+
+        return events
+            .Select(item => MapToResponse(item.Event, item.RegistrationCount))
+            .ToList();
     }
 
     public async Task<EventResponseDto?> GetByIdAsync(int id)
@@ -27,7 +46,7 @@ public class EventService : IEventService
 
         var existingEvent = await _repository.GetByIdAsync(id);
 
-        return existingEvent == null
+        return existingEvent is null
             ? null
             : MapToResponse(existingEvent);
     }
@@ -121,7 +140,9 @@ public class EventService : IEventService
                 "Event capacity must be greater than zero.");
     }
 
-    private static EventResponseDto MapToResponse(Event eventEntity)
+    private static EventResponseDto MapToResponse(
+        Event eventEntity,
+        int registrationCount = 0)
     {
         return new EventResponseDto
         {
@@ -132,7 +153,8 @@ public class EventService : IEventService
             Location = eventEntity.Location,
             Capacity = eventEntity.Capacity,
             Status = eventEntity.Status,
-            OrganizerId = eventEntity.OrganizerId
+            OrganizerId = eventEntity.OrganizerId,
+            RegistrationCount = registrationCount
         };
     }
 }

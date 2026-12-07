@@ -41,11 +41,12 @@ HahuEvents/
 └── src/
     ├── HahuEvents.Desktop/
     │   ├── Forms/
-    │   ├── Models/
+    │   ├── DTOs/
     │   ├── Services/
     │   └── HahuEvents.Desktop.csproj
     ├── HahuEvents.BusinessApi/
     │   ├── Controllers/
+    │   ├── DTOs/
     │   ├── Program.cs
     │   └── HahuEvents.BusinessApi.csproj
     └── HahuEvents.Data/
@@ -140,7 +141,7 @@ OpenAPI is enabled in the Development environment.
 
 The solution contains three projects:
 
-- `HahuEvents.Desktop` provides the Windows Forms interface and in-memory services.
+- `HahuEvents.Desktop` provides the Windows Forms interface and API DTOs.
 - `HahuEvents.BusinessApi` provides the ASP.NET Core host and controller project.
 - `HahuEvents.Data` provides the EF Core context, entities, configuration, and migrations.
 

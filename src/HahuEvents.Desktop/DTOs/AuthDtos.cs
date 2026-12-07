@@ -1,4 +1,4 @@
-namespace HahuEvents.Desktop.Models;
+namespace HahuEvents.Desktop.DTOs;
 
 public sealed record LoginRequestDto(string Username, string Password);
 

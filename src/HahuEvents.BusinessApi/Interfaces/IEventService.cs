@@ -4,7 +4,12 @@ namespace HahuEvents.BusinessApi.Interfaces;
 
 public interface IEventService
 {
-    Task<List<EventResponseDto>> GetAllAsync();
+    Task<List<EventResponseDto>> GetAllAsync(
+        CancellationToken cancellationToken);
+
+    Task<List<EventResponseDto>> GetByOrganizerAsync(
+        int organizerId,
+        CancellationToken cancellationToken);
 
     Task<EventResponseDto?> GetByIdAsync(int id);
 

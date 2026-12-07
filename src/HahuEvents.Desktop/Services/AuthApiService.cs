@@ -1,6 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
-using HahuEvents.Desktop.Models;
+using HahuEvents.Desktop.DTOs;
 
 namespace HahuEvents.Desktop.Services;
 

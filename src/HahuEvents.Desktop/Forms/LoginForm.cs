@@ -1,4 +1,4 @@
-﻿using HahuEvents.Desktop.Models;
+﻿using HahuEvents.Desktop.DTOs;
 using HahuEvents.Desktop.Services;
 
 namespace HahuEvents.Desktop.Forms
@@ -7,13 +7,16 @@ namespace HahuEvents.Desktop.Forms
     {
         private readonly AuthApiService _authApiService;
         private readonly EventApiService _eventApiService;
+        private readonly RegistrationApiService _registrationApiService;
 
         public LoginForm(
             AuthApiService authApiService,
-            EventApiService eventApiService)
+            EventApiService eventApiService,
+            RegistrationApiService registrationApiService)
         {
             _authApiService = authApiService;
             _eventApiService = eventApiService;
+            _registrationApiService = registrationApiService;
             InitializeComponent();
         }
 
@@ -68,7 +71,8 @@ namespace HahuEvents.Desktop.Forms
             {
                 "ORGANIZER" => new OrganizerDashboardForm(
                     _eventApiService,
-                    _authApiService)
+                    _authApiService,
+                    _registrationApiService)
                 {
                     CurrentOrganizerId = authentication.User.Id
                 },

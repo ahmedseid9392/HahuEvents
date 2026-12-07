@@ -8,7 +8,12 @@ namespace HahuEvents.BusinessApi.Interfaces;
 //    implementation details to the Service Layer.
 public interface IEventRepository
 {
-    Task<List<Event>> GetAllAsync();
+    Task<List<(Event Event, int RegistrationCount)>> GetAllAsync(
+        CancellationToken cancellationToken);
+
+    Task<List<(Event Event, int RegistrationCount)>> GetByOrganizerAsync(
+        int organizerId,
+        CancellationToken cancellationToken);
 
     Task<Event?> GetByIdAsync(int id);
 

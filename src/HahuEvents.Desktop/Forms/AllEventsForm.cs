@@ -1,8 +1,8 @@
 ﻿namespace HahuEvents.Desktop.Forms
 {
-    public partial class allevent : Form
+    public partial class AllEventsForm : Form
     {
-        public allevent()
+        public AllEventsForm()
         {
             InitializeComponent();
         }

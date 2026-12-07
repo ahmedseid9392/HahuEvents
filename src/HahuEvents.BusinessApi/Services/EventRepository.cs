@@ -18,11 +18,22 @@ public class EventRepository : IEventRepository
         _context = context;
     }
 
-    public async Task<List<Event>> GetAllAsync()
+    public async Task<List<(Event Event, int RegistrationCount)>> GetAllAsync(
+        CancellationToken cancellationToken)
     {
-        return await _context.Events
-            .AsNoTracking()
-            .ToListAsync();
+        return await GetEventsWithRegistrationCountsAsync(
+            _context.Events,
+            cancellationToken);
+    }
+
+    public Task<List<(Event Event, int RegistrationCount)>> GetByOrganizerAsync(
+        int organizerId,
+        CancellationToken cancellationToken)
+    {
+        return GetEventsWithRegistrationCountsAsync(
+            _context.Events.Where(item => item.OrganizerId == organizerId)
+                .OrderBy(item => item.EventDate),
+            cancellationToken);
     }
 
     public async Task<Event?> GetByIdAsync(int id)
@@ -60,5 +71,24 @@ public class EventRepository : IEventRepository
             u.Id == organizerId &&
             u.Role == "Organizer" &&
             u.IsActive);
+    }
+
+    private async Task<List<(Event Event, int RegistrationCount)>>
+        GetEventsWithRegistrationCountsAsync(
+            IQueryable<Event> events,
+            CancellationToken cancellationToken)
+    {
+        var eventCounts = await events
+            .AsNoTracking()
+            .Select(item => new
+            {
+                Event = item,
+                RegistrationCount = item.Registrations.Count
+            })
+            .ToListAsync(cancellationToken);
+
+        return eventCounts
+            .Select(item => (item.Event, item.RegistrationCount))
+            .ToList();
     }
 }

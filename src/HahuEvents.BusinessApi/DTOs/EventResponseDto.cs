@@ -10,4 +10,5 @@ public class EventResponseDto
     public int Capacity { get; set; }
     public string Status { get; set; } = string.Empty;
     public int OrganizerId { get; set; }
+    public int RegistrationCount { get; set; }
 }

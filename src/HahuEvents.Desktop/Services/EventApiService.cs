@@ -1,6 +1,6 @@
 ﻿
 using System.Net.Http.Json;
-using HahuEvents.Desktop.Models;
+using HahuEvents.Desktop.DTOs;
 
 namespace HahuEvents.Desktop.Services;
 
@@ -18,6 +18,14 @@ public class EventApiService
     {
         var events = await _httpClient.GetFromJsonAsync<List<EventDto>>(
             "api/events");
+
+        return events ?? new List<EventDto>();
+    }
+
+    public async Task<List<EventDto>> GetMineAsync()
+    {
+        var events = await _httpClient.GetFromJsonAsync<List<EventDto>>(
+            "api/events/mine");
 
         return events ?? new List<EventDto>();
     }
