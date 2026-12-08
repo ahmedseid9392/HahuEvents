@@ -8,17 +8,20 @@ namespace HahuEvents.Desktop.Forms
         private readonly AuthApiService _authApiService;
         private readonly EventApiService _eventApiService;
         private readonly RegistrationApiService _registrationApiService;
+        private readonly AdminDashboardApiService _adminDashboardApiService;
         private readonly ReportApiService _reportApiService;
 
         public LoginForm(
             AuthApiService authApiService,
             EventApiService eventApiService,
             RegistrationApiService registrationApiService,
+            AdminDashboardApiService adminDashboardApiService,
             ReportApiService reportApiService)
         {
             _authApiService = authApiService;
             _eventApiService = eventApiService;
             _registrationApiService = registrationApiService;
+            _adminDashboardApiService = adminDashboardApiService;
             _reportApiService = reportApiService;
             InitializeComponent();
         }
@@ -81,6 +84,8 @@ namespace HahuEvents.Desktop.Forms
                     CurrentOrganizerId = authentication.User.Id
                 },
                 "ADMIN" or "ADMINISTRATOR" => new AdminDashboardForm(
+                    _adminDashboardApiService,
+                    _eventApiService,
                     _authApiService,
                     _reportApiService),
                 _ => null

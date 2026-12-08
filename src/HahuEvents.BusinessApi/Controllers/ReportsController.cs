@@ -40,7 +40,7 @@ public sealed class ReportsController : ControllerBase
     }
 
     /// <summary>Returns system-wide registration and attendance totals.</summary>
-    [Authorize(Roles = "Administrator")]
+    [Authorize(Roles = "Admin,Administrator")]
     [HttpGet("system")]
     [ProducesResponseType(typeof(IReadOnlyList<EventReportDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
