@@ -8,4 +8,5 @@ public sealed record RegistrationResponseDto(
     string Email,
     string Phone,
     DateTimeOffset RegistrationDate,
-    string Status);
+    string Status,
+    string AttendanceStatus);

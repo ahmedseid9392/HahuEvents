@@ -14,4 +14,11 @@ public interface IRegistrationService
         int organizerId,
         CreateParticipantRegistrationRequestDto request,
         CancellationToken cancellationToken);
+
+    Task<RegistrationResponseDto?> UpdateAttendanceAsync(
+        int eventId,
+        int organizerId,
+        int registrationId,
+        string attendanceStatus,
+        CancellationToken cancellationToken);
 }
