@@ -13,11 +13,13 @@ namespace HahuEvents.Desktop.Forms
         private readonly Panel _infoPanel = new();
         private readonly DataGridView _organizersGrid = new();
         private readonly Label _infoLabel = new();
+        private readonly TextBox _organizerSearchTextBox = new();
         private Panel? _pnlReports;
         private DataGridView? _dgvReports;
         private Label? _lblReportSummary;
         private List<EventDto> _allEvents = new();
         private List<EventDto> _dashboardEvents = new();
+        private List<AdminOrganizerDto> _organizers = new();
         private bool _allEventsLoaded;
 
         public AdminDashboardForm()
@@ -140,6 +142,17 @@ namespace HahuEvents.Desktop.Forms
             _organizersPanel.BackColor = Color.White;
             _organizersPanel.Dock = DockStyle.Fill;
             _organizersPanel.Padding = new Padding(18);
+            var organizerSearchPanel = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 42
+            };
+            _organizerSearchTextBox.Dock = DockStyle.Fill;
+            _organizerSearchTextBox.PlaceholderText =
+                "Search organizers by name or username";
+            _organizerSearchTextBox.TextChanged += (_, _) =>
+                PopulateOrganizersGrid(_organizers);
+            organizerSearchPanel.Controls.Add(_organizerSearchTextBox);
             _organizersGrid.AllowUserToAddRows = false;
             _organizersGrid.AllowUserToDeleteRows = false;
             _organizersGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
@@ -152,7 +165,22 @@ namespace HahuEvents.Desktop.Forms
             _organizersGrid.Columns.Add("FullName", "Name");
             _organizersGrid.Columns.Add("Username", "Username");
             _organizersGrid.Columns.Add("IsActive", "Status");
+            _organizersGrid.Columns.Add(new DataGridViewButtonColumn
+            {
+                Name = "Details",
+                HeaderText = "",
+                Text = "Details",
+                UseColumnTextForButtonValue = true
+            });
+            _organizersGrid.Columns.Add(new DataGridViewButtonColumn
+            {
+                Name = "StatusAction",
+                HeaderText = "Account",
+                UseColumnTextForButtonValue = false
+            });
+            _organizersGrid.CellContentClick += OrganizerGrid_CellContentClick;
             _organizersPanel.Controls.Add(_organizersGrid);
+            _organizersPanel.Controls.Add(organizerSearchPanel);
             pnlContent.Controls.Add(_organizersPanel);
             _organizersPanel.Visible = false;
 
@@ -303,16 +331,8 @@ namespace HahuEvents.Desktop.Forms
 
             try
             {
-                var organizers = await _adminDashboardApiService.GetOrganizersAsync();
-                _organizersGrid.Rows.Clear();
-                foreach (AdminOrganizerDto organizer in organizers)
-                {
-                    _organizersGrid.Rows.Add(
-                        organizer.Id,
-                        organizer.FullName,
-                        organizer.Username,
-                        organizer.IsActive ? "Active" : "Inactive");
-                }
+                _organizers = await _adminDashboardApiService.GetOrganizersAsync();
+                PopulateOrganizersGrid(_organizers);
             }
             catch (Exception ex)
             {
@@ -321,6 +341,86 @@ namespace HahuEvents.Desktop.Forms
                     "API Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        private void PopulateOrganizersGrid(IEnumerable<AdminOrganizerDto> organizers)
+        {
+            string searchText = _organizerSearchTextBox.Text.Trim();
+            _organizersGrid.Rows.Clear();
+
+            foreach (AdminOrganizerDto organizer in organizers.Where(item =>
+                string.IsNullOrWhiteSpace(searchText) ||
+                item.FullName.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                item.Username.Contains(searchText, StringComparison.OrdinalIgnoreCase)))
+            {
+                int rowIndex = _organizersGrid.Rows.Add(
+                    organizer.Id,
+                    organizer.FullName,
+                    organizer.Username,
+                    organizer.IsActive ? "Active" : "Inactive",
+                    "Details",
+                    organizer.IsActive ? "Deactivate" : "Activate");
+                _organizersGrid.Rows[rowIndex].Tag = organizer;
+            }
+        }
+
+        private async void OrganizerGrid_CellContentClick(
+            object? sender,
+            DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 ||
+                _organizersGrid.Rows[e.RowIndex].Tag is not AdminOrganizerDto organizer)
+            {
+                return;
+            }
+
+            string columnName = _organizersGrid.Columns[e.ColumnIndex].Name;
+            if (columnName == "Details")
+            {
+                MessageBox.Show(
+                    $"Name: {organizer.FullName}\nUsername: {organizer.Username}\n" +
+                    $"Status: {(organizer.IsActive ? "Active" : "Inactive")}\n" +
+                    $"Joined: {organizer.CreatedAt.ToLocalTime():g}",
+                    "Organizer Details",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
+            if (columnName != "StatusAction" || _adminDashboardApiService is null)
+                return;
+
+            bool newStatus = !organizer.IsActive;
+            string action = newStatus ? "activate" : "deactivate";
+            DialogResult result = MessageBox.Show(
+                $"Are you sure you want to {action} {organizer.FullName}'s account?",
+                "Confirm Organizer Status",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+            if (result != DialogResult.Yes)
+                return;
+
+            _organizersGrid.Enabled = false;
+            try
+            {
+                await _adminDashboardApiService.UpdateOrganizerStatusAsync(
+                    organizer.Id,
+                    newStatus);
+                organizer.IsActive = newStatus;
+                PopulateOrganizersGrid(_organizers);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Could not update organizer status:\n{ex.Message}",
+                    "API Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _organizersGrid.Enabled = true;
             }
         }
 

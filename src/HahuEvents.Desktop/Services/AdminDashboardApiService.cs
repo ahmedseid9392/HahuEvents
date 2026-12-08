@@ -25,4 +25,13 @@ public sealed class AdminDashboardApiService
             "api/admin/organizers")
             ?? throw new InvalidOperationException("The API returned no organizer data.");
     }
+
+    public async Task UpdateOrganizerStatusAsync(int organizerId, bool isActive)
+    {
+        using var response = await _httpClient.PutAsJsonAsync(
+            $"api/admin/organizers/{organizerId}/status",
+            new { IsActive = isActive });
+
+        response.EnsureSuccessStatusCode();
+    }
 }

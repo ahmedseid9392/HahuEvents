@@ -59,8 +59,34 @@ public sealed class AdminDashboardService
                 Id = item.Id,
                 FullName = item.FullName,
                 Username = item.Username,
-                IsActive = item.IsActive
+                IsActive = item.IsActive,
+                CreatedAt = item.CreatedAt
             })
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<AdminOrganizerDto?> UpdateOrganizerStatusAsync(
+        int organizerId,
+        bool isActive,
+        CancellationToken cancellationToken)
+    {
+        var organizer = await _context.Users.FirstOrDefaultAsync(
+            item => item.Id == organizerId && item.Role == "Organizer",
+            cancellationToken);
+
+        if (organizer is null)
+            return null;
+
+        organizer.IsActive = isActive;
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return new AdminOrganizerDto
+        {
+            Id = organizer.Id,
+            FullName = organizer.FullName,
+            Username = organizer.Username,
+            IsActive = organizer.IsActive,
+            CreatedAt = organizer.CreatedAt
+        };
     }
 }
