@@ -63,6 +63,7 @@ namespace HahuEvents.Desktop.Forms
             cmbStatusFilter = new ComboBox();
             cmbOrganizerFilter = new ComboBox();
             txtSearchEvent = new TextBox();
+            txtSearchLocation = new TextBox();
             pnlSummaryCards = new Panel();
             panel3 = new Panel();
             label11 = new Label();
@@ -394,13 +395,14 @@ namespace HahuEvents.Desktop.Forms
             pnlEventFilters.Controls.Add(dtpStartDate);
             pnlEventFilters.Controls.Add(cmbStatusFilter);
             pnlEventFilters.Controls.Add(cmbOrganizerFilter);
+            pnlEventFilters.Controls.Add(txtSearchLocation);
             pnlEventFilters.Controls.Add(txtSearchEvent);
             pnlEventFilters.Dock = DockStyle.Top;
             pnlEventFilters.Location = new Point(0, 90);
             pnlEventFilters.Margin = new Padding(3, 2, 3, 2);
             pnlEventFilters.Name = "pnlEventFilters";
             pnlEventFilters.Padding = new Padding(14, 8, 14, 8);
-            pnlEventFilters.Size = new Size(842, 44);
+            pnlEventFilters.Size = new Size(842, 78);
             pnlEventFilters.TabIndex = 1;
             // 
             // btnReset
@@ -409,7 +411,7 @@ namespace HahuEvents.Desktop.Forms
             btnReset.FlatAppearance.BorderColor = Color.FromArgb(217, 223, 234);
             btnReset.FlatStyle = FlatStyle.Flat;
             btnReset.ForeColor = Color.FromArgb(23, 32, 51);
-            btnReset.Location = new Point(761, 9);
+            btnReset.Location = new Point(761, 46);
             btnReset.Margin = new Padding(3, 2, 3, 2);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(66, 22);
@@ -424,7 +426,7 @@ namespace HahuEvents.Desktop.Forms
             btnSearch.FlatAppearance.BorderSize = 0;
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(688, 9);
+            btnSearch.Location = new Point(688, 46);
             btnSearch.Margin = new Padding(3, 2, 3, 2);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(66, 22);
@@ -436,19 +438,19 @@ namespace HahuEvents.Desktop.Forms
             // dtpEndDate
             // 
             dtpEndDate.Format = DateTimePickerFormat.Short;
-            dtpEndDate.Location = new Point(568, 10);
+            dtpEndDate.Location = new Point(154, 46);
             dtpEndDate.Margin = new Padding(3, 2, 3, 2);
             dtpEndDate.Name = "dtpEndDate";
-            dtpEndDate.Size = new Size(110, 23);
+            dtpEndDate.Size = new Size(130, 23);
             dtpEndDate.TabIndex = 4;
             // 
             // dtpStartDate
             // 
             dtpStartDate.Format = DateTimePickerFormat.Short;
-            dtpStartDate.Location = new Point(448, 10);
+            dtpStartDate.Location = new Point(14, 46);
             dtpStartDate.Margin = new Padding(3, 2, 3, 2);
             dtpStartDate.Name = "dtpStartDate";
-            dtpStartDate.Size = new Size(110, 23);
+            dtpStartDate.Size = new Size(130, 23);
             dtpStartDate.TabIndex = 3;
             // 
             // cmbStatusFilter
@@ -456,20 +458,20 @@ namespace HahuEvents.Desktop.Forms
             cmbStatusFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStatusFilter.FormattingEnabled = true;
             cmbStatusFilter.Items.AddRange(new object[] { "All", "Draft", "Published", "Cancelled" });
-            cmbStatusFilter.Location = new Point(324, 10);
+            cmbStatusFilter.Location = new Point(554, 10);
             cmbStatusFilter.Margin = new Padding(3, 2, 3, 2);
             cmbStatusFilter.Name = "cmbStatusFilter";
-            cmbStatusFilter.Size = new Size(114, 23);
+            cmbStatusFilter.Size = new Size(124, 23);
             cmbStatusFilter.TabIndex = 2;
             // 
             // cmbOrganizerFilter
             // 
             cmbOrganizerFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbOrganizerFilter.FormattingEnabled = true;
-            cmbOrganizerFilter.Location = new Point(182, 10);
+            cmbOrganizerFilter.Location = new Point(404, 10);
             cmbOrganizerFilter.Margin = new Padding(3, 2, 3, 2);
             cmbOrganizerFilter.Name = "cmbOrganizerFilter";
-            cmbOrganizerFilter.Size = new Size(132, 23);
+            cmbOrganizerFilter.Size = new Size(140, 23);
             cmbOrganizerFilter.TabIndex = 1;
             // 
             // txtSearchEvent
@@ -477,10 +479,19 @@ namespace HahuEvents.Desktop.Forms
             txtSearchEvent.Location = new Point(14, 10);
             txtSearchEvent.Margin = new Padding(3, 2, 3, 2);
             txtSearchEvent.Name = "txtSearchEvent";
-            txtSearchEvent.PlaceholderText = "Search title or location";
-            txtSearchEvent.Size = new Size(158, 23);
+            txtSearchEvent.PlaceholderText = "Search by title";
+            txtSearchEvent.Size = new Size(170, 23);
             txtSearchEvent.TabIndex = 0;
-            // 
+            //
+            // txtSearchLocation
+            //
+            txtSearchLocation.Location = new Point(190, 10);
+            txtSearchLocation.Margin = new Padding(3, 2, 3, 2);
+            txtSearchLocation.Name = "txtSearchLocation";
+            txtSearchLocation.PlaceholderText = "Filter by location";
+            txtSearchLocation.Size = new Size(200, 23);
+            txtSearchLocation.TabIndex = 1;
+            //
             // pnlSummaryCards
             // 
             pnlSummaryCards.Controls.Add(panel3);
@@ -675,6 +686,7 @@ namespace HahuEvents.Desktop.Forms
         private Panel pnlSummaryCards;
         private Panel pnlEventFilters;
         private TextBox txtSearchEvent;
+        private TextBox txtSearchLocation;
         private ComboBox cmbOrganizerFilter;
         private ComboBox cmbStatusFilter;
         private DateTimePicker dtpStartDate;
