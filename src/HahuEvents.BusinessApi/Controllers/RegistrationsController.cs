@@ -84,6 +84,31 @@ public sealed class RegistrationsController : ControllerBase
             result.Registration);
     }
 
+    /// <summary>Marks the attendance status of a registered participant.</summary>
+    [HttpPatch("{registrationId:int}/attendance")]
+    [ProducesResponseType(typeof(RegistrationResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<RegistrationResponseDto>> UpdateAttendance(
+        int eventId,
+        int registrationId,
+        UpdateAttendanceRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        if (!TryGetOrganizerId(out var organizerId))
+            return Unauthorized();
+
+        var registration = await _registrationService.UpdateAttendanceAsync(
+            eventId,
+            organizerId,
+            registrationId,
+            request.AttendanceStatus,
+            cancellationToken);
+
+        return registration is null ? NotFound() : Ok(registration);
+    }
+
     private bool TryGetOrganizerId(out int organizerId)
     {
         return int.TryParse(

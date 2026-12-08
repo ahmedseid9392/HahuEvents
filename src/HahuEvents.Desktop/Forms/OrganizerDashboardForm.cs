@@ -9,10 +9,13 @@ namespace HahuEvents.Desktop.Forms
         private readonly EventApiService _eventApiService;
         private readonly AuthApiService _authApiService;
         private readonly RegistrationApiService _registrationApiService;
+        private readonly ReportApiService _reportApiService;
         private readonly ContextMenuStrip _eventsContextMenuStrip = new();
         private readonly BindingSource _registrationEventsBindingSource = new();
+        private readonly BindingSource _attendanceEventsBindingSource = new();
         private List<EventDto> _organizerEvents = new();
         private bool _isLoadingRegistrationEvents;
+        private bool _isLoadingAttendanceEvents;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int CurrentOrganizerId { get; set; }
@@ -20,12 +23,14 @@ namespace HahuEvents.Desktop.Forms
         public OrganizerDashboardForm(
             EventApiService eventApiService,
             AuthApiService authApiService,
-            RegistrationApiService registrationApiService)
+            RegistrationApiService registrationApiService,
+            ReportApiService reportApiService)
         {
             InitializeComponent();
             _eventApiService = eventApiService;
             _authApiService = authApiService;
             _registrationApiService = registrationApiService;
+            _reportApiService = reportApiService;
             _eventsContextMenuStrip.Items.Add("Edit Event", null, EditSelectedEvent_Click);
             _eventsContextMenuStrip.Items.Add("Delete Event", null, DeleteSelectedEvent_Click);
             ConfigureDashboardAppearance();
@@ -35,6 +40,7 @@ namespace HahuEvents.Desktop.Forms
                 _authApiService.Logout();
                 _eventsContextMenuStrip.Dispose();
                 _registrationEventsBindingSource.Dispose();
+                _attendanceEventsBindingSource.Dispose();
             };
             dgvMyEvents.CellDoubleClick += dgvMyEvents_CellDoubleClick;
             dgvMyEvents.MouseDown += dgvMyEvents_MouseDown;
@@ -43,6 +49,8 @@ namespace HahuEvents.Desktop.Forms
             cmbStatusFilter.SelectedIndex = 0;
             cmbRegistrationEvent.DisplayMember = nameof(EventDto.Title);
             cmbRegistrationEvent.DataSource = _registrationEventsBindingSource;
+            cmbAttendanceEvent.DisplayMember = nameof(EventDto.Title);
+            cmbAttendanceEvent.DataSource = _attendanceEventsBindingSource;
             btnRegisterParticipant.Enabled = false;
             dgvMyEvents.AllowUserToAddRows = false;
             dgvMyEvents.ReadOnly = true;
@@ -472,18 +480,239 @@ namespace HahuEvents.Desktop.Forms
             }
         }
 
-        private void btnAttendance_Click(object sender, EventArgs e)
+        private async void btnAttendance_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Attendance is not connected to the API yet.", "HahuEvents", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            pnlSummary.Visible = false;
+            pnlMyEvents.Visible = false;
+            HideOtherContentPanels();
+            pnlAttendance.Visible = true;
+            lblDashboardTitle.Text = "Attendance";
+            lblSubtitle.Text = "Mark participant attendance for your events";
+            SetSelectedNavigationButton(btnAttendance);
+
+            await LoadAttendanceEventsAsync();
         }
 
-        private void btnMyReports_Click(object sender, EventArgs e)
+        private async Task LoadAttendanceEventsAsync()
         {
-            MessageBox.Show("Reports are not connected to the API yet.", "HahuEvents", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                var events = await _eventApiService.GetMineAsync();
+                _organizerEvents = events;
+                UpdateSummaryCards(events);
+
+                _isLoadingAttendanceEvents = true;
+                try
+                {
+                    var selectedEventId = (cmbAttendanceEvent.SelectedItem as EventDto)?.Id;
+                    _attendanceEventsBindingSource.DataSource = events;
+                    cmbAttendanceEvent.DisplayMember = nameof(EventDto.Title);
+
+                    var selectedEvent = events.FirstOrDefault(
+                        item => item.Id == selectedEventId) ?? events.FirstOrDefault();
+                    cmbAttendanceEvent.SelectedItem = selectedEvent;
+
+                    if (selectedEvent is null)
+                    {
+                        dgvAttendance.Rows.Clear();
+                        lblAttendanceSummary.Text =
+                            "Create an event before marking attendance.";
+                        return;
+                    }
+
+                    await LoadAttendanceAsync(selectedEvent);
+                }
+                finally
+                {
+                    _isLoadingAttendanceEvents = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                _isLoadingAttendanceEvents = false;
+                MessageBox.Show(
+                    $"Could not load your events from the API:\n{ex.Message}",
+                    "API Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
-        private void AttendanceEventSelector_SelectedIndexChanged(object? sender, EventArgs e) { }
-        private void SetSelectedAttendance_Click(object? sender, EventArgs e) { }
+        private async void AttendanceEventSelector_SelectedIndexChanged(
+            object? sender,
+            EventArgs e)
+        {
+            if (_isLoadingAttendanceEvents ||
+                cmbAttendanceEvent.SelectedItem is not EventDto selectedEvent)
+            {
+                return;
+            }
+
+            await LoadAttendanceAsync(selectedEvent);
+        }
+
+        private async Task LoadAttendanceAsync(EventDto selectedEvent)
+        {
+            dgvAttendance.Rows.Clear();
+
+            try
+            {
+                var registrations = await _registrationApiService.GetForEventAsync(
+                    selectedEvent.Id);
+
+                foreach (var registration in registrations)
+                {
+                    int rowIndex = dgvAttendance.Rows.Add(
+                        registration.ParticipantName,
+                        registration.Email,
+                        FormatAttendanceStatus(registration.AttendanceStatus),
+                        registration.RegistrationDate
+                            .ToLocalTime()
+                            .ToString("MMM dd, yyyy h:mm tt"));
+                    dgvAttendance.Rows[rowIndex].Tag = registration;
+                }
+
+                UpdateAttendanceSummary(registrations);
+            }
+            catch (Exception ex)
+            {
+                lblAttendanceSummary.Text = "Could not load attendance.";
+                MessageBox.Show(
+                    $"Could not load registrations from the API:\n{ex.Message}",
+                    "API Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void UpdateAttendanceSummary(
+            IReadOnlyList<RegistrationDto> registrations)
+        {
+            int present = registrations.Count(item =>
+                item.AttendanceStatus.Equals("Present", StringComparison.OrdinalIgnoreCase));
+            int absent = registrations.Count(item =>
+                item.AttendanceStatus.Equals("Absent", StringComparison.OrdinalIgnoreCase));
+            int notMarked = registrations.Count - present - absent;
+
+            lblAttendanceSummary.Text =
+                $"{registrations.Count} registered   |   " +
+                $"{present} present   |   {absent} absent   |   " +
+                $"{notMarked} not marked";
+        }
+
+        private static string FormatAttendanceStatus(string attendanceStatus)
+        {
+            return attendanceStatus.Equals("NotMarked", StringComparison.OrdinalIgnoreCase)
+                ? "Not Marked"
+                : attendanceStatus;
+        }
+
+        private async void SetSelectedAttendance_Click(object? sender, EventArgs e)
+        {
+            if (cmbAttendanceEvent.SelectedItem is not EventDto selectedEvent)
+                return;
+
+            if (dgvAttendance.CurrentRow?.Tag is not RegistrationDto registration)
+            {
+                MessageBox.Show(
+                    "Select a participant in the attendance list first.",
+                    "Attendance",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
+            string attendanceStatus = ReferenceEquals(sender, btnMarkPresent)
+                ? "Present"
+                : ReferenceEquals(sender, btnMarkAbsent)
+                    ? "Absent"
+                    : "NotMarked";
+
+            SetAttendanceButtonsEnabled(false);
+            try
+            {
+                await _registrationApiService.UpdateAttendanceAsync(
+                    selectedEvent.Id,
+                    registration.Id,
+                    attendanceStatus);
+                await LoadAttendanceAsync(selectedEvent);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Could not update attendance:\n{ex.Message}",
+                    "Attendance Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                SetAttendanceButtonsEnabled(true);
+            }
+        }
+
+        private void SetAttendanceButtonsEnabled(bool enabled)
+        {
+            btnMarkPresent.Enabled = enabled;
+            btnMarkAbsent.Enabled = enabled;
+            btnClearAttendance.Enabled = enabled;
+        }
+
+        private async void btnMyReports_Click(object sender, EventArgs e)
+        {
+            pnlSummary.Visible = false;
+            pnlMyEvents.Visible = false;
+            HideOtherContentPanels();
+            pnlReports.Visible = true;
+            lblDashboardTitle.Text = "My Reports";
+            lblSubtitle.Text = "Registration and attendance totals for your events";
+            SetSelectedNavigationButton(btnMyReports);
+
+            await LoadOrganizerReportsAsync();
+        }
+
+        private async Task LoadOrganizerReportsAsync()
+        {
+            dgvReports.Rows.Clear();
+
+            try
+            {
+                var reports = await _reportApiService.GetMineAsync();
+
+                foreach (var report in reports)
+                {
+                    dgvReports.Rows.Add(
+                        report.EventTitle,
+                        report.Registrations,
+                        report.Present,
+                        report.Absent,
+                        report.NotMarked,
+                        $"{report.AttendanceRate:0.#}%",
+                        report.Status);
+                }
+
+                int totalRegistrations = reports.Sum(item => item.Registrations);
+                int totalPresent = reports.Sum(item => item.Present);
+                double attendanceRate = totalRegistrations == 0
+                    ? 0
+                    : totalPresent * 100.0 / totalRegistrations;
+
+                lblReportSummary.Text =
+                    $"{reports.Count} event(s)   |   " +
+                    $"{totalRegistrations} registration(s)   |   " +
+                    $"{totalPresent} present   |   " +
+                    $"{attendanceRate:0.#}% attendance";
+            }
+            catch (Exception ex)
+            {
+                lblReportSummary.Text = "Could not load reports.";
+                MessageBox.Show(
+                    $"Could not load reports from the API:\n{ex.Message}",
+                    "API Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
 
         private void btnLogout_Click(object sender, EventArgs e)
         {

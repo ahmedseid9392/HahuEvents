@@ -8,10 +8,14 @@ namespace HahuEvents.Desktop.Forms
         private readonly AdminDashboardApiService? _adminDashboardApiService;
         private readonly EventApiService? _eventApiService;
         private readonly AuthApiService? _authApiService;
+        private readonly ReportApiService? _reportApiService;
         private readonly Panel _organizersPanel = new();
         private readonly Panel _infoPanel = new();
         private readonly DataGridView _organizersGrid = new();
         private readonly Label _infoLabel = new();
+        private Panel? _pnlReports;
+        private DataGridView? _dgvReports;
+        private Label? _lblReportSummary;
         private List<EventDto> _allEvents = new();
         private List<EventDto> _dashboardEvents = new();
         private bool _allEventsLoaded;
@@ -36,12 +40,14 @@ namespace HahuEvents.Desktop.Forms
         public AdminDashboardForm(
             AdminDashboardApiService adminDashboardApiService,
             EventApiService eventApiService,
-            AuthApiService authApiService)
+            AuthApiService authApiService,
+            ReportApiService reportApiService)
             : this()
         {
             _adminDashboardApiService = adminDashboardApiService;
             _eventApiService = eventApiService;
             _authApiService = authApiService;
+            _reportApiService = reportApiService;
 
             var logoutButton = new Button
             {
@@ -57,6 +63,76 @@ namespace HahuEvents.Desktop.Forms
             logoutButton.Click += btnLogout_Click;
             pnlSidebar.Controls.Add(logoutButton);
             FormClosed += (_, _) => _authApiService.Logout();
+
+            BuildReportsPanel();
+        }
+
+        private void BuildReportsPanel()
+        {
+            _pnlReports = new Panel
+            {
+                BackColor = Color.White,
+                Dock = DockStyle.Fill,
+                Name = "pnlReports",
+                Visible = false
+            };
+
+            var lblTitle = new Label
+            {
+                Text = "System Reports",
+                Font = new Font("Segoe UI", 14F, FontStyle.Bold),
+                Location = new Point(20, 15),
+                Size = new Size(400, 30)
+            };
+
+            var lblSubtitle = new Label
+            {
+                Text = "Registration and attendance totals across all events.",
+                ForeColor = Color.FromArgb(102, 112, 133),
+                Location = new Point(22, 50),
+                Size = new Size(700, 22)
+            };
+
+            _lblReportSummary = new Label
+            {
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                Location = new Point(22, 80),
+                Size = new Size(780, 24)
+            };
+
+            _dgvReports = new DataGridView
+            {
+                AllowUserToAddRows = false,
+                AllowUserToDeleteRows = false,
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom
+                    | AnchorStyles.Left | AnchorStyles.Right,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                BackgroundColor = Color.White,
+                BorderStyle = BorderStyle.None,
+                Location = new Point(22, 115),
+                MultiSelect = false,
+                Name = "dgvReports",
+                ReadOnly = true,
+                RowHeadersVisible = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                Size = new Size(780, 330)
+            };
+            _dgvReports.Columns.Add("colReportEvent", "Event");
+            _dgvReports.Columns.Add("colReportOrganizer", "Organizer");
+            _dgvReports.Columns.Add("colReportRegistrations", "Registrations");
+            _dgvReports.Columns.Add("colReportPresent", "Present");
+            _dgvReports.Columns.Add("colReportAbsent", "Absent");
+            _dgvReports.Columns.Add("colReportNotMarked", "Not Marked");
+            _dgvReports.Columns.Add("colReportRate", "Attendance Rate");
+            _dgvReports.Columns.Add("colReportStatus", "Event Status");
+
+            _pnlReports.Controls.Add(lblTitle);
+            _pnlReports.Controls.Add(lblSubtitle);
+            _pnlReports.Controls.Add(_lblReportSummary);
+            _pnlReports.Controls.Add(_dgvReports);
+
+            pnlContent.Controls.Add(_pnlReports);
+            _pnlReports.BringToFront();
         }
 
         private void ConfigureAdditionalViews()
@@ -205,6 +281,8 @@ namespace HahuEvents.Desktop.Forms
             pnlALLEvents.Visible = view == pnlALLEvents;
             _organizersPanel.Visible = view == _organizersPanel;
             _infoPanel.Visible = view == _infoPanel;
+            if (_pnlReports is not null)
+                _pnlReports.Visible = view == _pnlReports;
             foreach (Button button in new[] { button1, button2, button3, button4, button5 })
             {
                 bool selected = button == selectedButton;
@@ -290,19 +368,79 @@ namespace HahuEvents.Desktop.Forms
             }
         }
 
+        private async void button4_Click(object? sender, EventArgs e)
+        {
+            ShowReportsView();
+            await LoadSystemReportsAsync();
+        }
+
+        private void ShowReportsView()
+        {
+            if (_pnlReports is null)
+                return;
+
+            SetActiveView(_pnlReports, button4);
+            label2.Text = "System Reports";
+            label3.Text = "Registration and attendance totals across all events";
+        }
+
+        private async Task LoadSystemReportsAsync()
+        {
+            if (_reportApiService is null || _dgvReports is null ||
+                _lblReportSummary is null)
+            {
+                return;
+            }
+
+            _dgvReports.Rows.Clear();
+
+            try
+            {
+                var reports = await _reportApiService.GetSystemAsync();
+
+                foreach (var report in reports)
+                {
+                    _dgvReports.Rows.Add(
+                        report.EventTitle,
+                        report.OrganizerName,
+                        report.Registrations,
+                        report.Present,
+                        report.Absent,
+                        report.NotMarked,
+                        $"{report.AttendanceRate:0.#}%",
+                        report.Status);
+                }
+
+                int totalRegistrations = reports.Sum(item => item.Registrations);
+                int totalPresent = reports.Sum(item => item.Present);
+                double attendanceRate = totalRegistrations == 0
+                    ? 0
+                    : totalPresent * 100.0 / totalRegistrations;
+
+                _lblReportSummary.Text =
+                    $"{reports.Count} event(s)   |   " +
+                    $"{totalRegistrations} registration(s)   |   " +
+                    $"{totalPresent} present   |   " +
+                    $"{attendanceRate:0.#}% attendance";
+            }
+            catch (Exception ex)
+            {
+                _lblReportSummary.Text = "Could not load reports.";
+                MessageBox.Show(
+                    $"Could not load system reports:\n{ex.Message}",
+                    "API Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
         private void button1_Click(object sender, EventArgs e) => ShowDashboardView();
 
         private void button2_Click(object sender, EventArgs e) => ShowAllEventsView();
 
         private void button3_Click(object sender, EventArgs e) => ShowOrganizersView();
 
-        private void button4_Click(object? sender, EventArgs e)
-        {
-            ShowInfoView(
-                "System Reports",
-                "Dashboard statistics are available on the Dashboard screen.",
-                button4);
-        }
+        private void button6_Click(object sender, EventArgs e) => ShowDashboardView();
 
         private void button5_Click(object? sender, EventArgs e)
         {
@@ -311,8 +449,6 @@ namespace HahuEvents.Desktop.Forms
                 "There are no system settings to manage yet.",
                 button5);
         }
-
-        private void button6_Click(object sender, EventArgs e) => ShowDashboardView();
 
         private void label1_Click(object sender, EventArgs e) => ShowDashboardView();
 

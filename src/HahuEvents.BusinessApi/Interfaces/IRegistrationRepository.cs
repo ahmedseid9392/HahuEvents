@@ -26,7 +26,14 @@ public interface IRegistrationRepository
         int eventId,
         CancellationToken cancellationToken);
 
+    Task<Registration?> GetRegistrationAsync(
+        int eventId,
+        int registrationId,
+        CancellationToken cancellationToken);
+
     Task AddAsync(
         Registration registration,
         CancellationToken cancellationToken);
+
+    Task SaveChangesAsync(CancellationToken cancellationToken);
 }

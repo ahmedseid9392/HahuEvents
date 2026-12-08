@@ -69,11 +69,28 @@ public sealed class RegistrationRepository : IRegistrationRepository
             cancellationToken);
     }
 
+    public Task<Registration?> GetRegistrationAsync(
+        int eventId,
+        int registrationId,
+        CancellationToken cancellationToken)
+    {
+        return _context.Registrations
+            .Include(item => item.Participant)
+            .FirstOrDefaultAsync(
+                item => item.Id == registrationId && item.EventId == eventId,
+                cancellationToken);
+    }
+
     public async Task AddAsync(
         Registration registration,
         CancellationToken cancellationToken)
     {
         await _context.Registrations.AddAsync(registration, cancellationToken);
         await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken)
+    {
+        return _context.SaveChangesAsync(cancellationToken);
     }
 }

@@ -39,4 +39,25 @@ public sealed class RegistrationApiService
             inner: null,
             response.StatusCode);
     }
+
+    public async Task UpdateAttendanceAsync(
+        int eventId,
+        int registrationId,
+        string attendanceStatus)
+    {
+        using var response = await _httpClient.PatchAsJsonAsync(
+            $"api/events/{eventId}/registrations/{registrationId}/attendance",
+            new UpdateAttendanceDto(attendanceStatus));
+
+        if (response.IsSuccessStatusCode)
+            return;
+
+        var problem = await response.Content.ReadFromJsonAsync<ApiProblemDetails>();
+        throw new HttpRequestException(
+            problem?.Detail ??
+            problem?.Title ??
+            $"The API returned HTTP {(int)response.StatusCode}.",
+            inner: null,
+            response.StatusCode);
+    }
 }

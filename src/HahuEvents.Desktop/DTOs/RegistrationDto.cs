@@ -5,6 +5,8 @@ public sealed record CreateParticipantRegistrationDto(
     string Email,
     string Phone);
 
+public sealed record UpdateAttendanceDto(string AttendanceStatus);
+
 public sealed record RegistrationDto(
     int Id,
     int EventId,
@@ -12,4 +14,5 @@ public sealed record RegistrationDto(
     string Email,
     string Phone,
     DateTimeOffset RegistrationDate,
-    string Status);
+    string Status,
+    string AttendanceStatus);
