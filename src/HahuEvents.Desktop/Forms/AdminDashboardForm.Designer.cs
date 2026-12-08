@@ -1,4 +1,4 @@
-﻿namespace HahuEvents.Desktop.Forms
+namespace HahuEvents.Desktop.Forms
 {
     partial class AdminDashboardForm
     {
@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminDashboardForm));
             pnlSidebar = new Panel();
+            button6 = new Button();
             pictureBox1 = new PictureBox();
             button5 = new Button();
             button4 = new Button();
@@ -41,6 +42,7 @@
             label4 = new Label();
             label3 = new Label();
             label2 = new Label();
+            pnlContent = new Panel();
             pnlALLEvents = new Panel();
             dgvAllEvents = new DataGridView();
             colEventId = new DataGridViewTextBoxColumn();
@@ -63,21 +65,21 @@
             txtSearchEvent = new TextBox();
             pnlSummaryCards = new Panel();
             panel3 = new Panel();
+            label11 = new Label();
             label7 = new Label();
             panel4 = new Panel();
+            label12 = new Label();
             label8 = new Label();
             panel2 = new Panel();
+            label10 = new Label();
             label6 = new Label();
             panel1 = new Panel();
-            label5 = new Label();
             label9 = new Label();
-            label10 = new Label();
-            label11 = new Label();
-            label12 = new Label();
-            button6 = new Button();
+            label5 = new Label();
             pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             pnlHeader.SuspendLayout();
+            pnlContent.SuspendLayout();
             pnlALLEvents.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAllEvents).BeginInit();
             pnlEventFilters.SuspendLayout();
@@ -101,15 +103,29 @@
             pnlSidebar.Controls.Add(label1);
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 0);
+            pnlSidebar.Margin = new Padding(3, 2, 3, 2);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(220, 703);
+            pnlSidebar.Size = new Size(192, 527);
             pnlSidebar.TabIndex = 0;
+            // 
+            // button6
+            // 
+            button6.BackColor = Color.DodgerBlue;
+            button6.Cursor = Cursors.Hand;
+            button6.Image = (Image)resources.GetObject("button6.Image");
+            button6.Location = new Point(10, 18);
+            button6.Name = "button6";
+            button6.Size = new Size(41, 38);
+            button6.TabIndex = 10;
+            button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
             // 
             // pictureBox1
             // 
-            pictureBox1.Location = new Point(12, 31);
+            pictureBox1.Location = new Point(10, 23);
+            pictureBox1.Margin = new Padding(3, 2, 3, 2);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(23, 24);
+            pictureBox1.Size = new Size(20, 18);
             pictureBox1.TabIndex = 6;
             pictureBox1.TabStop = false;
             // 
@@ -117,9 +133,10 @@
             // 
             button5.FlatStyle = FlatStyle.Flat;
             button5.ForeColor = Color.FromArgb(102, 112, 133);
-            button5.Location = new Point(12, 291);
+            button5.Location = new Point(10, 218);
+            button5.Margin = new Padding(3, 2, 3, 2);
             button5.Name = "button5";
-            button5.Size = new Size(149, 29);
+            button5.Size = new Size(172, 27);
             button5.TabIndex = 5;
             button5.Text = "System Settings";
             button5.TextAlign = ContentAlignment.MiddleLeft;
@@ -129,9 +146,10 @@
             // 
             button4.FlatStyle = FlatStyle.Flat;
             button4.ForeColor = Color.FromArgb(102, 112, 133);
-            button4.Location = new Point(12, 238);
+            button4.Location = new Point(10, 180);
+            button4.Margin = new Padding(3, 2, 3, 2);
             button4.Name = "button4";
-            button4.Size = new Size(149, 29);
+            button4.Size = new Size(172, 27);
             button4.TabIndex = 4;
             button4.Text = "System Reports";
             button4.TextAlign = ContentAlignment.MiddleLeft;
@@ -141,34 +159,43 @@
             // 
             button3.FlatStyle = FlatStyle.Flat;
             button3.ForeColor = Color.FromArgb(102, 112, 133);
-            button3.Location = new Point(12, 191);
+            button3.Location = new Point(10, 142);
+            button3.Margin = new Padding(3, 2, 3, 2);
             button3.Name = "button3";
-            button3.Size = new Size(149, 29);
+            button3.Size = new Size(172, 27);
             button3.TabIndex = 3;
-            button3.Text = "All Events";
+            button3.Text = "Manage Organizers";
             button3.TextAlign = ContentAlignment.MiddleLeft;
             button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
             // 
             // button2
             // 
+            button2.Cursor = Cursors.Hand;
+            button2.FlatAppearance.BorderSize = 0;
             button2.FlatStyle = FlatStyle.Flat;
             button2.ForeColor = Color.FromArgb(102, 112, 133);
-            button2.Location = new Point(12, 140);
+            button2.Location = new Point(10, 104);
+            button2.Margin = new Padding(3, 2, 3, 2);
             button2.Name = "button2";
-            button2.Size = new Size(149, 29);
+            button2.Size = new Size(172, 27);
             button2.TabIndex = 2;
-            button2.Text = "Manage Organizer";
+            button2.Text = "All Events";
             button2.TextAlign = ContentAlignment.MiddleLeft;
             button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // button1
             // 
-            button1.BackColor = Color.FromArgb(36, 87, 197);
+            button1.BackColor = Color.RoyalBlue;
+            button1.Cursor = Cursors.Hand;
+            button1.FlatAppearance.BorderSize = 0;
             button1.FlatStyle = FlatStyle.Flat;
             button1.ForeColor = SystemColors.Control;
-            button1.Location = new Point(12, 89);
+            button1.Location = new Point(10, 67);
+            button1.Margin = new Padding(3, 2, 3, 2);
             button1.Name = "button1";
-            button1.Size = new Size(149, 36);
+            button1.Size = new Size(172, 27);
             button1.TabIndex = 1;
             button1.Text = "Dashboard";
             button1.TextAlign = ContentAlignment.MiddleLeft;
@@ -178,9 +205,11 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(61, 31);
+            label1.Cursor = Cursors.Hand;
+            label1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            label1.Location = new Point(53, 27);
             label1.Name = "label1";
-            label1.Size = new Size(86, 20);
+            label1.Size = new Size(86, 19);
             label1.TabIndex = 0;
             label1.Text = "HahuEvents";
             label1.Click += label1_Click;
@@ -192,43 +221,55 @@
             pnlHeader.Controls.Add(label3);
             pnlHeader.Controls.Add(label2);
             pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Location = new Point(220, 0);
+            pnlHeader.Location = new Point(192, 0);
+            pnlHeader.Margin = new Padding(3, 2, 3, 2);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(962, 80);
+            pnlHeader.Size = new Size(842, 60);
             pnlHeader.TabIndex = 1;
-            pnlHeader.Paint += panel2_Paint;
             // 
             // label4
             // 
+            label4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label4.AutoSize = true;
             label4.ForeColor = Color.FromArgb(23, 32, 51);
-            label4.Location = new Point(770, 9);
+            label4.Location = new Point(674, 7);
             label4.Name = "label4";
-            label4.Size = new Size(162, 20);
+            label4.Size = new Size(133, 15);
             label4.TabIndex = 2;
-            label4.Text = "Welcome Adminstrator";
+            label4.Text = "Welcome Administrator";
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.ForeColor = Color.FromArgb(102, 112, 133);
-            label3.Location = new Point(47, 39);
+            label3.Location = new Point(14, 32);
             label3.Name = "label3";
-            label3.Size = new Size(309, 20);
+            label3.Size = new Size(248, 15);
             label3.TabIndex = 1;
             label3.Text = "Monitor events,organizers and system activity";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F);
+            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             label2.ForeColor = Color.FromArgb(23, 32, 51);
-            label2.Location = new Point(16, 11);
+            label2.Location = new Point(14, 8);
             label2.Name = "label2";
-            label2.Size = new Size(234, 28);
+            label2.Size = new Size(203, 21);
             label2.TabIndex = 0;
             label2.Text = "Administrator Dashboard";
             label2.Click += label2_Click;
+            // 
+            // pnlContent
+            // 
+            pnlContent.BackColor = Color.FromArgb(245, 247, 251);
+            pnlContent.Controls.Add(pnlALLEvents);
+            pnlContent.Dock = DockStyle.Fill;
+            pnlContent.Location = new Point(192, 60);
+            pnlContent.Margin = new Padding(3, 2, 3, 2);
+            pnlContent.Name = "pnlContent";
+            pnlContent.Size = new Size(842, 467);
+            pnlContent.TabIndex = 2;
             // 
             // pnlALLEvents
             // 
@@ -238,10 +279,11 @@
             pnlALLEvents.Controls.Add(pnlEventFilters);
             pnlALLEvents.Controls.Add(pnlSummaryCards);
             pnlALLEvents.Dock = DockStyle.Fill;
-            pnlALLEvents.Location = new Point(220, 80);
+            pnlALLEvents.Location = new Point(0, 0);
+            pnlALLEvents.Margin = new Padding(3, 2, 3, 2);
             pnlALLEvents.Name = "pnlALLEvents";
-            pnlALLEvents.Size = new Size(962, 623);
-            pnlALLEvents.TabIndex = 2;
+            pnlALLEvents.Size = new Size(842, 467);
+            pnlALLEvents.TabIndex = 0;
             // 
             // dgvAllEvents
             // 
@@ -256,7 +298,8 @@
             dgvAllEvents.Columns.AddRange(new DataGridViewColumn[] { colEventId, colEventTitle, colOrganizer, colEventDate, colLocation, colCapacity, colRegistrations, colStatus, colViewDetails });
             dgvAllEvents.Dock = DockStyle.Fill;
             dgvAllEvents.GridColor = Color.FromArgb(217, 223, 234);
-            dgvAllEvents.Location = new Point(0, 178);
+            dgvAllEvents.Location = new Point(0, 134);
+            dgvAllEvents.Margin = new Padding(3, 2, 3, 2);
             dgvAllEvents.MultiSelect = false;
             dgvAllEvents.Name = "dgvAllEvents";
             dgvAllEvents.ReadOnly = true;
@@ -264,9 +307,8 @@
             dgvAllEvents.RowHeadersWidth = 51;
             dgvAllEvents.RowTemplate.Height = 30;
             dgvAllEvents.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAllEvents.Size = new Size(962, 409);
+            dgvAllEvents.Size = new Size(842, 306);
             dgvAllEvents.TabIndex = 2;
-            dgvAllEvents.CellContentClick += dgvAllEvents_CellContentClick;
             // 
             // colEventId
             // 
@@ -337,9 +379,9 @@
             // 
             lblFooter.Dock = DockStyle.Bottom;
             lblFooter.ForeColor = Color.FromArgb(102, 112, 133);
-            lblFooter.Location = new Point(0, 587);
+            lblFooter.Location = new Point(0, 440);
             lblFooter.Name = "lblFooter";
-            lblFooter.Size = new Size(962, 36);
+            lblFooter.Size = new Size(842, 27);
             lblFooter.TabIndex = 3;
             lblFooter.Text = "HahuEvents | Event Registration Management System";
             lblFooter.TextAlign = ContentAlignment.MiddleCenter;
@@ -354,10 +396,11 @@
             pnlEventFilters.Controls.Add(cmbOrganizerFilter);
             pnlEventFilters.Controls.Add(txtSearchEvent);
             pnlEventFilters.Dock = DockStyle.Top;
-            pnlEventFilters.Location = new Point(0, 120);
+            pnlEventFilters.Location = new Point(0, 90);
+            pnlEventFilters.Margin = new Padding(3, 2, 3, 2);
             pnlEventFilters.Name = "pnlEventFilters";
-            pnlEventFilters.Padding = new Padding(16, 10, 16, 10);
-            pnlEventFilters.Size = new Size(962, 58);
+            pnlEventFilters.Padding = new Padding(14, 8, 14, 8);
+            pnlEventFilters.Size = new Size(842, 44);
             pnlEventFilters.TabIndex = 1;
             // 
             // btnReset
@@ -366,12 +409,14 @@
             btnReset.FlatAppearance.BorderColor = Color.FromArgb(217, 223, 234);
             btnReset.FlatStyle = FlatStyle.Flat;
             btnReset.ForeColor = Color.FromArgb(23, 32, 51);
-            btnReset.Location = new Point(870, 12);
+            btnReset.Location = new Point(761, 9);
+            btnReset.Margin = new Padding(3, 2, 3, 2);
             btnReset.Name = "btnReset";
-            btnReset.Size = new Size(76, 30);
+            btnReset.Size = new Size(66, 22);
             btnReset.TabIndex = 6;
             btnReset.Text = "Reset";
             btnReset.UseVisualStyleBackColor = false;
+            btnReset.Click += btnReset_Click;
             // 
             // btnSearch
             // 
@@ -379,27 +424,31 @@
             btnSearch.FlatAppearance.BorderSize = 0;
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(786, 12);
+            btnSearch.Location = new Point(688, 9);
+            btnSearch.Margin = new Padding(3, 2, 3, 2);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(76, 30);
+            btnSearch.Size = new Size(66, 22);
             btnSearch.TabIndex = 5;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
             // 
             // dtpEndDate
             // 
             dtpEndDate.Format = DateTimePickerFormat.Short;
-            dtpEndDate.Location = new Point(649, 13);
+            dtpEndDate.Location = new Point(568, 10);
+            dtpEndDate.Margin = new Padding(3, 2, 3, 2);
             dtpEndDate.Name = "dtpEndDate";
-            dtpEndDate.Size = new Size(125, 27);
+            dtpEndDate.Size = new Size(110, 23);
             dtpEndDate.TabIndex = 4;
             // 
             // dtpStartDate
             // 
             dtpStartDate.Format = DateTimePickerFormat.Short;
-            dtpStartDate.Location = new Point(512, 13);
+            dtpStartDate.Location = new Point(448, 10);
+            dtpStartDate.Margin = new Padding(3, 2, 3, 2);
             dtpStartDate.Name = "dtpStartDate";
-            dtpStartDate.Size = new Size(125, 27);
+            dtpStartDate.Size = new Size(110, 23);
             dtpStartDate.TabIndex = 3;
             // 
             // cmbStatusFilter
@@ -407,27 +456,30 @@
             cmbStatusFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStatusFilter.FormattingEnabled = true;
             cmbStatusFilter.Items.AddRange(new object[] { "All", "Draft", "Published", "Cancelled" });
-            cmbStatusFilter.Location = new Point(370, 13);
+            cmbStatusFilter.Location = new Point(324, 10);
+            cmbStatusFilter.Margin = new Padding(3, 2, 3, 2);
             cmbStatusFilter.Name = "cmbStatusFilter";
-            cmbStatusFilter.Size = new Size(130, 28);
+            cmbStatusFilter.Size = new Size(114, 23);
             cmbStatusFilter.TabIndex = 2;
             // 
             // cmbOrganizerFilter
             // 
             cmbOrganizerFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbOrganizerFilter.FormattingEnabled = true;
-            cmbOrganizerFilter.Location = new Point(208, 13);
+            cmbOrganizerFilter.Location = new Point(182, 10);
+            cmbOrganizerFilter.Margin = new Padding(3, 2, 3, 2);
             cmbOrganizerFilter.Name = "cmbOrganizerFilter";
-            cmbOrganizerFilter.Size = new Size(150, 28);
+            cmbOrganizerFilter.Size = new Size(132, 23);
             cmbOrganizerFilter.TabIndex = 1;
             // 
             // txtSearchEvent
             // 
-            txtSearchEvent.Location = new Point(16, 14);
+            txtSearchEvent.Location = new Point(14, 10);
+            txtSearchEvent.Margin = new Padding(3, 2, 3, 2);
             txtSearchEvent.Name = "txtSearchEvent";
-            txtSearchEvent.Size = new Size(180, 27);
+            txtSearchEvent.PlaceholderText = "Search title or location";
+            txtSearchEvent.Size = new Size(158, 23);
             txtSearchEvent.TabIndex = 0;
-            txtSearchEvent.Text = "Search title or location";
             // 
             // pnlSummaryCards
             // 
@@ -437,8 +489,9 @@
             pnlSummaryCards.Controls.Add(panel1);
             pnlSummaryCards.Dock = DockStyle.Top;
             pnlSummaryCards.Location = new Point(0, 0);
+            pnlSummaryCards.Margin = new Padding(3, 2, 3, 2);
             pnlSummaryCards.Name = "pnlSummaryCards";
-            pnlSummaryCards.Size = new Size(962, 120);
+            pnlSummaryCards.Size = new Size(842, 90);
             pnlSummaryCards.TabIndex = 0;
             // 
             // panel3
@@ -446,17 +499,28 @@
             panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Controls.Add(label11);
             panel3.Controls.Add(label7);
-            panel3.Location = new Point(511, 20);
+            panel3.Location = new Point(447, 15);
+            panel3.Margin = new Padding(3, 2, 3, 2);
             panel3.Name = "panel3";
-            panel3.Size = new Size(159, 69);
+            panel3.Size = new Size(139, 52);
             panel3.TabIndex = 1;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label11.Location = new Point(39, 27);
+            label11.Name = "label11";
+            label11.Size = new Size(19, 21);
+            label11.TabIndex = 3;
+            label11.Text = "5";
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(18, 6);
+            label7.Location = new Point(16, 4);
             label7.Name = "label7";
-            label7.Size = new Size(119, 20);
+            label7.Size = new Size(96, 15);
             label7.TabIndex = 1;
             label7.Text = "Published Events";
             // 
@@ -465,17 +529,28 @@
             panel4.BorderStyle = BorderStyle.FixedSingle;
             panel4.Controls.Add(label12);
             panel4.Controls.Add(label8);
-            panel4.Location = new Point(744, 20);
+            panel4.Location = new Point(651, 15);
+            panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
-            panel4.Size = new Size(159, 69);
+            panel4.Size = new Size(139, 52);
             panel4.TabIndex = 1;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label12.Location = new Point(36, 27);
+            label12.Name = "label12";
+            label12.Size = new Size(19, 21);
+            label12.TabIndex = 3;
+            label12.Text = "1";
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(16, 6);
+            label8.Location = new Point(14, 4);
             label8.Name = "label8";
-            label8.Size = new Size(114, 20);
+            label8.Size = new Size(91, 15);
             label8.TabIndex = 2;
             label8.Text = "Cancelled Event";
             // 
@@ -484,109 +559,87 @@
             panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(label10);
             panel2.Controls.Add(label6);
-            panel2.Location = new Point(276, 20);
+            panel2.Cursor = Cursors.Hand;
+            panel2.Location = new Point(242, 15);
+            panel2.Margin = new Padding(3, 2, 3, 2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(159, 69);
+            panel2.Size = new Size(139, 52);
             panel2.TabIndex = 1;
+            panel2.Click += panel2_Click;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Cursor = Cursors.Hand;
+            label10.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label10.Location = new Point(38, 29);
+            label10.Name = "label10";
+            label10.Size = new Size(19, 21);
+            label10.TabIndex = 3;
+            label10.Text = "8";
+            label10.Click += label10_Click;
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(20, 6);
+            label6.Cursor = Cursors.Hand;
+            label6.Location = new Point(18, 4);
             label6.Name = "label6";
-            label6.Size = new Size(82, 20);
+            label6.Size = new Size(64, 15);
             label6.TabIndex = 0;
             label6.Text = "Total event";
+            label6.Click += label6_Click;
             // 
             // panel1
             // 
             panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(label9);
             panel1.Controls.Add(label5);
-            panel1.Location = new Point(47, 20);
+            panel1.Location = new Point(41, 15);
+            panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(159, 69);
+            panel1.Size = new Size(139, 52);
             panel1.TabIndex = 0;
-            panel1.Paint += panel1_Paint;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(13, 6);
-            label5.Name = "label5";
-            label5.Size = new Size(111, 20);
-            label5.TabIndex = 0;
-            label5.Text = "Total Organizer";
             // 
             // label9
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(35, 36);
+            label9.Location = new Point(31, 27);
             label9.Name = "label9";
-            label9.Size = new Size(36, 28);
+            label9.Size = new Size(19, 21);
             label9.TabIndex = 2;
-            label9.Text = "12";
+            label9.Text = "5";
             // 
-            // label10
+            // label5
             // 
-            label10.AutoSize = true;
-            label10.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.Location = new Point(43, 39);
-            label10.Name = "label10";
-            label10.Size = new Size(36, 28);
-            label10.TabIndex = 3;
-            label10.Text = "25";
-            label10.Click += label10_Click;
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.Location = new Point(45, 36);
-            label11.Name = "label11";
-            label11.Size = new Size(36, 28);
-            label11.TabIndex = 3;
-            label11.Text = "12";
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(41, 36);
-            label12.Name = "label12";
-            label12.Size = new Size(36, 28);
-            label12.TabIndex = 3;
-            label12.Text = "12";
-            // 
-            // button6
-            // 
-            button6.BackColor = Color.DodgerBlue;
-            button6.Image = (Image)resources.GetObject("button6.Image");
-            button6.Location = new Point(12, 24);
-            button6.Margin = new Padding(3, 4, 3, 4);
-            button6.Name = "button6";
-            button6.Size = new Size(47, 50);
-            button6.TabIndex = 10;
-            button6.UseVisualStyleBackColor = false;
+            label5.AutoSize = true;
+            label5.Location = new Point(11, 4);
+            label5.Name = "label5";
+            label5.Size = new Size(86, 15);
+            label5.TabIndex = 0;
+            label5.Text = "Total Organizer";
             // 
             // AdminDashboardForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 247, 251);
-            ClientSize = new Size(1182, 703);
-            Controls.Add(pnlALLEvents);
+            ClientSize = new Size(1034, 527);
+            Controls.Add(pnlContent);
             Controls.Add(pnlHeader);
             Controls.Add(pnlSidebar);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "AdminDashboardForm";
-            Text = "AdminDashboardForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "HahuEvents - Administrator Dashboard";
             Load += AdminDashboardForm_Load;
             pnlSidebar.ResumeLayout(false);
             pnlSidebar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
+            pnlContent.ResumeLayout(false);
             pnlALLEvents.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvAllEvents).EndInit();
             pnlEventFilters.ResumeLayout(false);
@@ -613,6 +666,7 @@
         private Button button2;
         private Button button1;
         private Panel pnlHeader;
+        private Panel pnlContent;
         private Panel pnlALLEvents;
         private PictureBox pictureBox1;
         private Label label2;

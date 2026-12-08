@@ -1,0 +1,49 @@
+@HahuEvents.BusinessApi_HostAddress = http://localhost:5231
+
+### Register an organizer
+POST {{HahuEvents.BusinessApi_HostAddress}}/api/auth/organizers/register
+Content-Type: application/json
+
+{
+  "fullName": "Alex Organizer",
+  "username": "alex.organizer",
+  "password": "ChangeThisPassword123!"
+}
+
+### Log in
+# @name login
+POST {{HahuEvents.BusinessApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "alex.organizer",
+  "password": "ChangeThisPassword123!"
+}
+
+### Get the authenticated user's details
+GET {{HahuEvents.BusinessApi_HostAddress}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Accept: application/json
+
+### Get events owned by the authenticated organizer
+GET {{HahuEvents.BusinessApi_HostAddress}}/api/events/mine
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Accept: application/json
+
+### Register a participant (use an organizer token)
+POST {{HahuEvents.BusinessApi_HostAddress}}/api/events/1/registrations
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "fullName": "Taylor Participant",
+  "email": "taylor@example.com",
+  "phone": "+1 555 0100"
+}
+
+### List event registrations (use an organizer token)
+GET {{HahuEvents.BusinessApi_HostAddress}}/api/events/1/registrations
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Accept: application/json
+
+###

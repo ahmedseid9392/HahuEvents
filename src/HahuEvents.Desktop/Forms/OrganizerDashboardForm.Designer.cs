@@ -1,896 +1,1019 @@
-﻿namespace HahuEvents.Desktop.Forms
+﻿
+namespace HahuEvents.Desktop.Forms
 {
     partial class OrganizerDashboardForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        private System.Windows.Forms.Panel pnlSidebar;
+        private System.Windows.Forms.Panel pnlHeader;
+        private System.Windows.Forms.Panel pnlSummary;
+        private System.Windows.Forms.Panel pnlMyEvents;
+        private System.Windows.Forms.Panel pnlRegistrations;
+        private System.Windows.Forms.Panel pnlAttendance;
+        private System.Windows.Forms.Panel pnlReports;
+        private System.Windows.Forms.Label lblRegistrationTitle;
+        private System.Windows.Forms.Label lblRegistrationSubtitle;
+        private System.Windows.Forms.Label lblRegistrationEvent;
+        private System.Windows.Forms.Label lblAttendanceTitle;
+        private System.Windows.Forms.Label lblAttendanceSubtitle;
+        private System.Windows.Forms.Label lblAttendanceEvent;
+        private System.Windows.Forms.Label lblReportsTitle;
+        private System.Windows.Forms.Label lblReportsSubtitle;
+
+        private System.Windows.Forms.Label lblAppName;
+        private System.Windows.Forms.Label lblMenuTitle;
+        private System.Windows.Forms.Label lblDashboardTitle;
+        private System.Windows.Forms.Label lblSubtitle;
+        private System.Windows.Forms.Label lblWelcome;
+        private System.Windows.Forms.Button btnDashboard;
+        private System.Windows.Forms.Button btnMyEvents;
+        private System.Windows.Forms.Button btnCreateEvent;
+        private System.Windows.Forms.Button btnRegistrations;
+        private System.Windows.Forms.Button btnAttendance;
+        private System.Windows.Forms.Button btnMyReports;
+        private System.Windows.Forms.Button btnLogout;
+
+        private System.Windows.Forms.Label lblMyEventsTitle;
+        private System.Windows.Forms.Label lblPublishedTitle;
+        private System.Windows.Forms.Label lblRegistrationsTitle;
+        private System.Windows.Forms.Label lblUpcomingTitle;
+
+        private System.Windows.Forms.Label lblMyEventsCount;
+        private System.Windows.Forms.Label lblPublishedEventsCount;
+        private System.Windows.Forms.Label lblTotalRegistrations;
+        private System.Windows.Forms.Label lblUpcomingEventsCount;
+
+        private System.Windows.Forms.Label lblMyEventsSection;
+        private System.Windows.Forms.Label lblMyEventsDescription;
+        private System.Windows.Forms.Label lblSearch;
+        private System.Windows.Forms.Label lblStatus;
+
+        private System.Windows.Forms.TextBox txtSearchEvent;
+        private System.Windows.Forms.ComboBox cmbStatusFilter;
+        private System.Windows.Forms.Button btnSearch;
+        private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.DataGridView dgvMyEvents;
+        private System.Windows.Forms.ComboBox cmbRegistrationEvent;
+        private System.Windows.Forms.Button btnRegisterParticipant;
+        private System.Windows.Forms.Label lblRegistrationSummary;
+        private System.Windows.Forms.DataGridView dgvRegistrations;
+        private System.Windows.Forms.ComboBox cmbAttendanceEvent;
+        private System.Windows.Forms.Button btnMarkPresent;
+        private System.Windows.Forms.Button btnMarkAbsent;
+        private System.Windows.Forms.Button btnClearAttendance;
+        private System.Windows.Forms.Label lblAttendanceSummary;
+        private System.Windows.Forms.DataGridView dgvAttendance;
+        private System.Windows.Forms.Label lblReportSummary;
+        private System.Windows.Forms.DataGridView dgvReports;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OrganizerDashboardForm));
-            bindingSource1 = new BindingSource(components);
             pnlSidebar = new Panel();
-            panel6 = new Panel();
-            button3 = new Button();
-            label1 = new Label();
-            button1 = new Button();
-            label3 = new Label();
-            btnMyReports = new Button();
-            btnAttendance = new Button();
-            btnRegistrations = new Button();
-            btnCreateEvent = new Button();
-            btnMyEvents = new Button();
+            lblAppName = new Label();
+            lblMenuTitle = new Label();
             btnDashboard = new Button();
-            label2 = new Label();
+            btnMyEvents = new Button();
+            btnCreateEvent = new Button();
+            btnRegistrations = new Button();
+            btnAttendance = new Button();
+            btnMyReports = new Button();
+            btnLogout = new Button();
             pnlHeader = new Panel();
-            label5 = new Label();
-            label4 = new Label();
-            panel1 = new Panel();
-            panel5 = new Panel();
-            button10 = new Button();
-            label19 = new Label();
-            label18 = new Label();
-            label17 = new Label();
-            panel4 = new Panel();
-            button9 = new Button();
-            label16 = new Label();
-            label15 = new Label();
-            label14 = new Label();
-            panel3 = new Panel();
-            button8 = new Button();
-            label13 = new Label();
-            label12 = new Label();
-            label11 = new Label();
-            panel2 = new Panel();
-            button7 = new Button();
-            label10 = new Label();
-            label9 = new Label();
-            label8 = new Label();
-            panel7 = new Panel();
-            button6 = new Button();
-            button5 = new Button();
-            button4 = new Button();
-            button2 = new Button();
-            label7 = new Label();
-            label6 = new Label();
-            panel8 = new Panel();
-            textBox1 = new TextBox();
-            label20 = new Label();
-            comboBox1 = new ComboBox();
-            button11 = new Button();
-            button12 = new Button();
-            button13 = new Button();
-            button14 = new Button();
-            label21 = new Label();
-            label22 = new Label();
-            label23 = new Label();
-            dataGridView1 = new DataGridView();
-            EventID = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column5 = new DataGridViewTextBoxColumn();
-            panel9 = new Panel();
-            ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
+            lblDashboardTitle = new Label();
+            lblSubtitle = new Label();
+            lblWelcome = new Label();
+            pnlSummary = new Panel();
+            pnlMyEvents = new Panel();
+            lblMyEventsSection = new Label();
+            lblMyEventsDescription = new Label();
+            lblSearch = new Label();
+            txtSearchEvent = new TextBox();
+            lblStatus = new Label();
+            cmbStatusFilter = new ComboBox();
+            btnSearch = new Button();
+            btnReset = new Button();
+            dgvMyEvents = new DataGridView();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn6 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn7 = new DataGridViewTextBoxColumn();
+            pnlRegistrations = new Panel();
+            lblRegistrationTitle = new Label();
+            lblRegistrationSubtitle = new Label();
+            lblRegistrationEvent = new Label();
+            cmbRegistrationEvent = new ComboBox();
+            btnRegisterParticipant = new Button();
+            lblRegistrationSummary = new Label();
+            dgvRegistrations = new DataGridView();
+            pnlAttendance = new Panel();
+            lblAttendanceTitle = new Label();
+            lblAttendanceSubtitle = new Label();
+            lblAttendanceEvent = new Label();
+            cmbAttendanceEvent = new ComboBox();
+            btnMarkPresent = new Button();
+            btnMarkAbsent = new Button();
+            btnClearAttendance = new Button();
+            lblAttendanceSummary = new Label();
+            dgvAttendance = new DataGridView();
+            pnlReports = new Panel();
+            lblReportsTitle = new Label();
+            lblReportsSubtitle = new Label();
+            lblReportSummary = new Label();
+            dgvReports = new DataGridView();
+            lblMyEventsTitle = new Label();
+            lblPublishedTitle = new Label();
+            lblRegistrationsTitle = new Label();
+            lblUpcomingTitle = new Label();
+            lblMyEventsCount = new Label();
+            lblPublishedEventsCount = new Label();
+            lblTotalRegistrations = new Label();
+            lblUpcomingEventsCount = new Label();
+            dataGridViewTextBoxColumn8 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn9 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn10 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn11 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn12 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn13 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn14 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn15 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn16 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn17 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn18 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn19 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn20 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn21 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn22 = new DataGridViewTextBoxColumn();
             pnlSidebar.SuspendLayout();
             pnlHeader.SuspendLayout();
-            panel1.SuspendLayout();
-            panel5.SuspendLayout();
-            panel4.SuspendLayout();
-            panel3.SuspendLayout();
-            panel2.SuspendLayout();
-            panel7.SuspendLayout();
-            panel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            pnlMyEvents.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvMyEvents).BeginInit();
+            pnlRegistrations.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvRegistrations).BeginInit();
+            pnlAttendance.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvAttendance).BeginInit();
+            pnlReports.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvReports).BeginInit();
             SuspendLayout();
             // 
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.White;
-            pnlSidebar.Controls.Add(panel6);
-            pnlSidebar.Controls.Add(button3);
-            pnlSidebar.Controls.Add(label1);
-            pnlSidebar.Controls.Add(button1);
-            pnlSidebar.Controls.Add(label3);
-            pnlSidebar.Controls.Add(btnMyReports);
-            pnlSidebar.Controls.Add(btnAttendance);
-            pnlSidebar.Controls.Add(btnRegistrations);
-            pnlSidebar.Controls.Add(btnCreateEvent);
-            pnlSidebar.Controls.Add(btnMyEvents);
+            pnlSidebar.Controls.Add(lblAppName);
+            pnlSidebar.Controls.Add(lblMenuTitle);
             pnlSidebar.Controls.Add(btnDashboard);
-            pnlSidebar.Controls.Add(label2);
-            pnlSidebar.ForeColor = Color.White;
-            pnlSidebar.Location = new Point(-5, 5);
+            pnlSidebar.Controls.Add(btnMyEvents);
+            pnlSidebar.Controls.Add(btnCreateEvent);
+            pnlSidebar.Controls.Add(btnRegistrations);
+            pnlSidebar.Controls.Add(btnAttendance);
+            pnlSidebar.Controls.Add(btnMyReports);
+            pnlSidebar.Controls.Add(btnLogout);
+            pnlSidebar.Dock = DockStyle.Left;
+            pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(217, 704);
+            pnlSidebar.Size = new Size(200, 687);
             pnlSidebar.TabIndex = 0;
             // 
-            // panel6
+            // lblAppName
             // 
-            panel6.Location = new Point(223, 240);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(967, 100);
-            panel6.TabIndex = 3;
+            lblAppName.Font = new Font("Segoe UI", 15F);
+            lblAppName.ForeColor = Color.FromArgb(91, 111, 145);
+            lblAppName.Location = new Point(12, 25);
+            lblAppName.Name = "lblAppName";
+            lblAppName.Size = new Size(180, 42);
+            lblAppName.TabIndex = 0;
+            lblAppName.Text = " HahuEvents";
             // 
-            // button3
+            // lblMenuTitle
             // 
-            button3.ForeColor = Color.IndianRed;
-            button3.Image = (Image)resources.GetObject("button3.Image");
-            button3.ImageAlign = ContentAlignment.MiddleLeft;
-            button3.Location = new Point(21, 662);
-            button3.Name = "button3";
-            button3.Padding = new Padding(10, 0, 0, 0);
-            button3.Size = new Size(129, 35);
-            button3.TabIndex = 11;
-            button3.Text = "Logout";
-            button3.TextAlign = ContentAlignment.MiddleRight;
-            button3.TextImageRelation = TextImageRelation.ImageBeforeText;
-            button3.UseVisualStyleBackColor = true;
+            lblMenuTitle.Font = new Font("Segoe UI", 8F);
+            lblMenuTitle.ForeColor = Color.FromArgb(102, 112, 133);
+            lblMenuTitle.Location = new Point(8, 103);
+            lblMenuTitle.Name = "lblMenuTitle";
+            lblMenuTitle.Size = new Size(180, 25);
+            lblMenuTitle.TabIndex = 1;
+            lblMenuTitle.Text = "ORGANIZER MENU";
             // 
-            // label1
+            // btnDashboard
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.DimGray;
-            label1.ImageAlign = ContentAlignment.MiddleLeft;
-            label1.Location = new Point(82, 25);
-            label1.Name = "label1";
-            label1.Padding = new Padding(10, 0, 0, 0);
-            label1.Size = new Size(121, 25);
-            label1.TabIndex = 0;
-            label1.Text = "HahuEvents";
-            label1.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // button1
-            // 
-            button1.BackColor = Color.DodgerBlue;
-            button1.Image = (Image)resources.GetObject("button1.Image");
-            button1.Location = new Point(17, 20);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 41);
-            button1.TabIndex = 9;
-            button1.UseVisualStyleBackColor = false;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.ForeColor = Color.DimGray;
-            label3.Location = new Point(21, 106);
-            label3.Name = "label3";
-            label3.Size = new Size(108, 15);
-            label3.TabIndex = 8;
-            label3.Text = "ORGANIZER MENU";
-            label3.Click += label3_Click;
-            // 
-            // btnMyReports
-            // 
-            btnMyReports.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnMyReports.ForeColor = Color.FromArgb(102, 112, 133);
-            btnMyReports.Image = (Image)resources.GetObject("btnMyReports.Image");
-            btnMyReports.ImageAlign = ContentAlignment.MiddleLeft;
-            btnMyReports.Location = new Point(21, 462);
-            btnMyReports.Name = "btnMyReports";
-            btnMyReports.Padding = new Padding(10, 0, 0, 0);
-            btnMyReports.Size = new Size(146, 42);
-            btnMyReports.TabIndex = 7;
-            btnMyReports.Text = "My Reports";
-            btnMyReports.TextAlign = ContentAlignment.MiddleRight;
-            btnMyReports.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnMyReports.UseVisualStyleBackColor = true;
-            // 
-            // btnAttendance
-            // 
-            btnAttendance.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnAttendance.ForeColor = Color.FromArgb(102, 112, 133);
-            btnAttendance.Image = (Image)resources.GetObject("btnAttendance.Image");
-            btnAttendance.ImageAlign = ContentAlignment.MiddleLeft;
-            btnAttendance.Location = new Point(21, 400);
-            btnAttendance.Name = "btnAttendance";
-            btnAttendance.Padding = new Padding(10, 0, 0, 0);
-            btnAttendance.Size = new Size(148, 39);
-            btnAttendance.TabIndex = 6;
-            btnAttendance.Text = "Attendance";
-            btnAttendance.TextAlign = ContentAlignment.MiddleRight;
-            btnAttendance.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnAttendance.UseVisualStyleBackColor = true;
-            // 
-            // btnRegistrations
-            // 
-            btnRegistrations.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnRegistrations.ForeColor = Color.FromArgb(102, 112, 133);
-            btnRegistrations.Image = (Image)resources.GetObject("btnRegistrations.Image");
-            btnRegistrations.ImageAlign = ContentAlignment.MiddleLeft;
-            btnRegistrations.Location = new Point(21, 335);
-            btnRegistrations.Name = "btnRegistrations";
-            btnRegistrations.Padding = new Padding(10, 0, 0, 0);
-            btnRegistrations.Size = new Size(148, 42);
-            btnRegistrations.TabIndex = 5;
-            btnRegistrations.Text = "Registrations";
-            btnRegistrations.TextAlign = ContentAlignment.MiddleRight;
-            btnRegistrations.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnRegistrations.UseVisualStyleBackColor = true;
-            // 
-            // btnCreateEvent
-            // 
-            btnCreateEvent.BackColor = Color.White;
-            btnCreateEvent.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCreateEvent.ForeColor = Color.FromArgb(102, 112, 133);
-            btnCreateEvent.Image = (Image)resources.GetObject("btnCreateEvent.Image");
-            btnCreateEvent.ImageAlign = ContentAlignment.MiddleLeft;
-            btnCreateEvent.Location = new Point(21, 269);
-            btnCreateEvent.Name = "btnCreateEvent";
-            btnCreateEvent.Padding = new Padding(10, 0, 0, 0);
-            btnCreateEvent.Size = new Size(148, 37);
-            btnCreateEvent.TabIndex = 4;
-            btnCreateEvent.Text = "Create Event";
-            btnCreateEvent.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnCreateEvent.UseVisualStyleBackColor = false;
+            btnDashboard.BackColor = Color.RoyalBlue;
+            btnDashboard.FlatAppearance.BorderSize = 0;
+            btnDashboard.FlatStyle = FlatStyle.Flat;
+            btnDashboard.ForeColor = Color.White;
+            btnDashboard.Location = new Point(5, 140);
+            btnDashboard.Name = "btnDashboard";
+            btnDashboard.Padding = new Padding(12, 0, 0, 0);
+            btnDashboard.Size = new Size(175, 42);
+            btnDashboard.TabIndex = 2;
+            btnDashboard.Text = "Dashboard";
+            btnDashboard.TextAlign = ContentAlignment.MiddleLeft;
+            btnDashboard.UseVisualStyleBackColor = false;
+            btnDashboard.Click += btnDashboard_Click;
             // 
             // btnMyEvents
             // 
             btnMyEvents.BackColor = Color.White;
-            btnMyEvents.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnMyEvents.ForeColor = Color.FromArgb(102, 112, 133);
-            btnMyEvents.Image = (Image)resources.GetObject("btnMyEvents.Image");
-            btnMyEvents.ImageAlign = ContentAlignment.MiddleLeft;
-            btnMyEvents.Location = new Point(21, 204);
+            btnMyEvents.FlatAppearance.BorderSize = 0;
+            btnMyEvents.FlatStyle = FlatStyle.Flat;
+            btnMyEvents.ForeColor = Color.FromArgb(91, 111, 145);
+            btnMyEvents.Location = new Point(5, 205);
             btnMyEvents.Name = "btnMyEvents";
-            btnMyEvents.Padding = new Padding(10, 0, 0, 0);
-            btnMyEvents.Size = new Size(148, 36);
+            btnMyEvents.Padding = new Padding(12, 0, 0, 0);
+            btnMyEvents.Size = new Size(175, 42);
             btnMyEvents.TabIndex = 3;
             btnMyEvents.Text = "My Events";
-            btnMyEvents.TextAlign = ContentAlignment.MiddleRight;
-            btnMyEvents.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnMyEvents.TextAlign = ContentAlignment.MiddleLeft;
             btnMyEvents.UseVisualStyleBackColor = false;
+            btnMyEvents.Click += btnMyEvents_Click;
             // 
-            // btnDashboard
+            // btnCreateEvent
             // 
-            btnDashboard.BackColor = Color.FromArgb(36, 87, 197);
-            btnDashboard.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnDashboard.ForeColor = Color.White;
-            btnDashboard.Image = (Image)resources.GetObject("btnDashboard.Image");
-            btnDashboard.ImageAlign = ContentAlignment.MiddleLeft;
-            btnDashboard.Location = new Point(19, 136);
-            btnDashboard.Name = "btnDashboard";
-            btnDashboard.Padding = new Padding(10, 0, 0, 0);
-            btnDashboard.Size = new Size(148, 45);
-            btnDashboard.TabIndex = 2;
-            btnDashboard.Text = "Dashboard";
-            btnDashboard.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnDashboard.UseVisualStyleBackColor = false;
-            btnDashboard.Click += btnDashboard_Click;
+            btnCreateEvent.BackColor = Color.White;
+            btnCreateEvent.FlatAppearance.BorderSize = 0;
+            btnCreateEvent.FlatStyle = FlatStyle.Flat;
+            btnCreateEvent.ForeColor = Color.FromArgb(91, 111, 145);
+            btnCreateEvent.Location = new Point(5, 270);
+            btnCreateEvent.Name = "btnCreateEvent";
+            btnCreateEvent.Padding = new Padding(12, 0, 0, 0);
+            btnCreateEvent.Size = new Size(175, 42);
+            btnCreateEvent.TabIndex = 4;
+            btnCreateEvent.Text = "Create Event";
+            btnCreateEvent.TextAlign = ContentAlignment.MiddleLeft;
+            btnCreateEvent.UseVisualStyleBackColor = false;
+            btnCreateEvent.Click += btnCreateEvent_Click;
             // 
-            // label2
+            // btnRegistrations
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(31, 106);
-            label2.Name = "label2";
-            label2.Size = new Size(111, 15);
-            label2.TabIndex = 1;
-            label2.Text = "ORGANIZER  MENU";
+            btnRegistrations.BackColor = Color.White;
+            btnRegistrations.FlatAppearance.BorderSize = 0;
+            btnRegistrations.FlatStyle = FlatStyle.Flat;
+            btnRegistrations.ForeColor = Color.FromArgb(91, 111, 145);
+            btnRegistrations.Location = new Point(5, 335);
+            btnRegistrations.Name = "btnRegistrations";
+            btnRegistrations.Padding = new Padding(12, 0, 0, 0);
+            btnRegistrations.Size = new Size(175, 42);
+            btnRegistrations.TabIndex = 5;
+            btnRegistrations.Text = "Registrations";
+            btnRegistrations.TextAlign = ContentAlignment.MiddleLeft;
+            btnRegistrations.UseVisualStyleBackColor = false;
+            btnRegistrations.Click += btnRegistrations_Click;
+            // 
+            // btnAttendance
+            // 
+            btnAttendance.BackColor = Color.White;
+            btnAttendance.FlatAppearance.BorderSize = 0;
+            btnAttendance.FlatStyle = FlatStyle.Flat;
+            btnAttendance.ForeColor = Color.FromArgb(91, 111, 145);
+            btnAttendance.Location = new Point(5, 400);
+            btnAttendance.Name = "btnAttendance";
+            btnAttendance.Padding = new Padding(12, 0, 0, 0);
+            btnAttendance.Size = new Size(175, 42);
+            btnAttendance.TabIndex = 6;
+            btnAttendance.Text = "Attendance";
+            btnAttendance.TextAlign = ContentAlignment.MiddleLeft;
+            btnAttendance.UseVisualStyleBackColor = false;
+            btnAttendance.Click += btnAttendance_Click;
+            // 
+            // btnMyReports
+            // 
+            btnMyReports.BackColor = Color.White;
+            btnMyReports.FlatAppearance.BorderSize = 0;
+            btnMyReports.FlatStyle = FlatStyle.Flat;
+            btnMyReports.ForeColor = Color.FromArgb(91, 111, 145);
+            btnMyReports.Location = new Point(5, 465);
+            btnMyReports.Name = "btnMyReports";
+            btnMyReports.Padding = new Padding(12, 0, 0, 0);
+            btnMyReports.Size = new Size(175, 42);
+            btnMyReports.TabIndex = 7;
+            btnMyReports.Text = "My Reports";
+            btnMyReports.TextAlign = ContentAlignment.MiddleLeft;
+            btnMyReports.UseVisualStyleBackColor = false;
+            btnMyReports.Click += btnMyReports_Click;
+            // 
+            // btnLogout
+            // 
+            btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnLogout.BackColor = Color.White;
+            btnLogout.FlatAppearance.BorderSize = 0;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.ForeColor = Color.Firebrick;
+            btnLogout.Location = new Point(5, 640);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Padding = new Padding(12, 0, 0, 0);
+            btnLogout.Size = new Size(175, 42);
+            btnLogout.TabIndex = 8;
+            btnLogout.Text = "Logout";
+            btnLogout.TextAlign = ContentAlignment.MiddleLeft;
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // pnlHeader
             // 
-            pnlHeader.Controls.Add(label5);
-            pnlHeader.Controls.Add(label4);
-            pnlHeader.Location = new Point(218, 2);
+            pnlHeader.BackColor = Color.FromArgb(245, 247, 251);
+            pnlHeader.Controls.Add(lblDashboardTitle);
+            pnlHeader.Controls.Add(lblSubtitle);
+            pnlHeader.Controls.Add(lblWelcome);
+            pnlHeader.Location = new Point(200, 0);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(967, 100);
+            pnlHeader.Size = new Size(1139, 115);
             pnlHeader.TabIndex = 1;
             // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(140, 62);
-            label5.Name = "label5";
-            label5.Size = new Size(178, 15);
-            label5.TabIndex = 1;
-            label5.Text = "Manage  Events and Participants";
-            label5.Click += label5_Click;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label4.Location = new Point(114, 8);
-            label4.Name = "label4";
-            label4.Size = new Size(289, 40);
-            label4.TabIndex = 0;
-            label4.Text = "Organizer Dashboard";
-            // 
-            // panel1
-            // 
-            panel1.BackColor = Color.FromArgb(224, 224, 224);
-            panel1.Controls.Add(panel5);
-            panel1.Controls.Add(panel4);
-            panel1.Controls.Add(panel3);
-            panel1.Controls.Add(panel2);
-            panel1.Location = new Point(251, 111);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(967, 113);
-            panel1.TabIndex = 2;
-            // 
-            // panel5
-            // 
-            panel5.BackColor = Color.White;
-            panel5.Controls.Add(button10);
-            panel5.Controls.Add(label19);
-            panel5.Controls.Add(label18);
-            panel5.Controls.Add(label17);
-            panel5.Location = new Point(740, 15);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(200, 81);
-            panel5.TabIndex = 3;
-            // 
-            // button10
-            // 
-            button10.BackColor = Color.FromArgb(245, 247, 251);
-            button10.Image = (Image)resources.GetObject("button10.Image");
-            button10.Location = new Point(128, 28);
-            button10.Name = "button10";
-            button10.Size = new Size(55, 33);
-            button10.TabIndex = 3;
-            button10.UseVisualStyleBackColor = false;
-            // 
-            // label19
-            // 
-            label19.AutoSize = true;
-            label19.Location = new Point(12, 59);
-            label19.Name = "label19";
-            label19.Size = new Size(61, 15);
-            label19.TabIndex = 2;
-            label19.Text = "scheduled";
-            // 
-            // label18
-            // 
-            label18.AutoSize = true;
-            label18.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label18.Location = new Point(12, 34);
-            label18.Name = "label18";
-            label18.Size = new Size(28, 21);
-            label18.TabIndex = 1;
-            label18.Text = "13";
-            // 
-            // label17
-            // 
-            label17.AutoSize = true;
-            label17.Location = new Point(7, 15);
-            label17.Name = "label17";
-            label17.Size = new Size(106, 15);
-            label17.TabIndex = 0;
-            label17.Text = "Upcomming event";
-            // 
-            // panel4
-            // 
-            panel4.BackColor = Color.White;
-            panel4.Controls.Add(button9);
-            panel4.Controls.Add(label16);
-            panel4.Controls.Add(label15);
-            panel4.Controls.Add(label14);
-            panel4.Location = new Point(512, 15);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(200, 81);
-            panel4.TabIndex = 2;
-            // 
-            // button9
-            // 
-            button9.BackColor = Color.FromArgb(245, 247, 251);
-            button9.Image = (Image)resources.GetObject("button9.Image");
-            button9.Location = new Point(119, 28);
-            button9.Name = "button9";
-            button9.Size = new Size(66, 33);
-            button9.TabIndex = 3;
-            button9.TextImageRelation = TextImageRelation.ImageBeforeText;
-            button9.UseVisualStyleBackColor = false;
-            // 
-            // label16
-            // 
-            label16.AutoSize = true;
-            label16.Location = new Point(13, 60);
-            label16.Name = "label16";
-            label16.Size = new Size(100, 15);
-            label16.TabIndex = 2;
-            label16.Text = "accros your event";
-            // 
-            // label15
-            // 
-            label15.AutoSize = true;
-            label15.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label15.Location = new Point(3, 36);
-            label15.Name = "label15";
-            label15.Size = new Size(37, 21);
-            label15.TabIndex = 1;
-            label15.Text = "103";
-            // 
-            // label14
-            // 
-            label14.AutoSize = true;
-            label14.Location = new Point(13, 11);
-            label14.Name = "label14";
-            label14.Size = new Size(95, 15);
-            label14.TabIndex = 0;
-            label14.Text = "Total Regstration";
-            // 
-            // panel3
-            // 
-            panel3.BackColor = Color.White;
-            panel3.Controls.Add(button8);
-            panel3.Controls.Add(label13);
-            panel3.Controls.Add(label12);
-            panel3.Controls.Add(label11);
-            panel3.Location = new Point(276, 15);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(200, 81);
-            panel3.TabIndex = 1;
-            // 
-            // button8
-            // 
-            button8.BackColor = Color.FromArgb(245, 247, 251);
-            button8.Image = (Image)resources.GetObject("button8.Image");
-            button8.Location = new Point(127, 28);
-            button8.Name = "button8";
-            button8.Size = new Size(57, 38);
-            button8.TabIndex = 3;
-            button8.UseVisualStyleBackColor = false;
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Location = new Point(14, 59);
-            label13.Name = "label13";
-            label13.Size = new Size(89, 15);
-            label13.TabIndex = 2;
-            label13.Text = "Your live events";
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(18, 34);
-            label12.Name = "label12";
-            label12.Size = new Size(19, 21);
-            label12.TabIndex = 1;
-            label12.Text = "8";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Location = new Point(13, 13);
-            label11.Name = "label11";
-            label11.Size = new Size(83, 15);
-            label11.TabIndex = 0;
-            label11.Text = "Publish Events";
-            // 
-            // panel2
-            // 
-            panel2.BackColor = Color.White;
-            panel2.Controls.Add(button7);
-            panel2.Controls.Add(label10);
-            panel2.Controls.Add(label9);
-            panel2.Controls.Add(label8);
-            panel2.Location = new Point(22, 15);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(214, 81);
-            panel2.TabIndex = 0;
-            // 
-            // button7
-            // 
-            button7.BackColor = Color.FromArgb(245, 247, 251);
-            button7.Image = (Image)resources.GetObject("button7.Image");
-            button7.Location = new Point(143, 28);
-            button7.Name = "button7";
-            button7.Size = new Size(51, 38);
-            button7.TabIndex = 3;
-            button7.TextImageRelation = TextImageRelation.ImageBeforeText;
-            button7.UseVisualStyleBackColor = false;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(11, 59);
-            label10.Name = "label10";
-            label10.Size = new Size(103, 15);
-            label10.TabIndex = 2;
-            label10.Text = "Event you Created";
-            label10.Click += label10_Click;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(19, 31);
-            label9.Name = "label9";
-            label9.Size = new Size(28, 21);
-            label9.TabIndex = 1;
-            label9.Text = "12";
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Location = new Point(11, 11);
-            label8.Name = "label8";
-            label8.Size = new Size(61, 15);
-            label8.TabIndex = 0;
-            label8.Text = "My Events";
-            // 
-            // panel7
-            // 
-            panel7.BackColor = Color.FromArgb(224, 224, 224);
-            panel7.Controls.Add(button6);
-            panel7.Controls.Add(button5);
-            panel7.Controls.Add(button4);
-            panel7.Controls.Add(button2);
-            panel7.Controls.Add(label7);
-            panel7.Controls.Add(label6);
-            panel7.Location = new Point(251, 248);
-            panel7.Name = "panel7";
-            panel7.Size = new Size(961, 63);
-            panel7.TabIndex = 3;
-            // 
-            // button6
-            // 
-            button6.BackColor = Color.White;
-            button6.Image = (Image)resources.GetObject("button6.Image");
-            button6.ImageAlign = ContentAlignment.MiddleLeft;
-            button6.Location = new Point(771, 8);
-            button6.Name = "button6";
-            button6.Size = new Size(133, 45);
-            button6.TabIndex = 5;
-            button6.Text = "View My Report";
-            button6.TextAlign = ContentAlignment.MiddleRight;
-            button6.TextImageRelation = TextImageRelation.ImageBeforeText;
-            button6.UseVisualStyleBackColor = false;
-            // 
-            // button5
-            // 
-            button5.BackColor = Color.White;
-            button5.Image = (Image)resources.GetObject("button5.Image");
-            button5.ImageAlign = ContentAlignment.MiddleLeft;
-            button5.Location = new Point(581, 8);
-            button5.Name = "button5";
-            button5.Size = new Size(141, 45);
-            button5.TabIndex = 4;
-            button5.Text = "Mark Attendances";
-            button5.TextAlign = ContentAlignment.MiddleRight;
-            button5.TextImageRelation = TextImageRelation.ImageBeforeText;
-            button5.UseVisualStyleBackColor = false;
-            // 
-            // button4
-            // 
-            button4.BackColor = Color.White;
-            button4.Image = (Image)resources.GetObject("button4.Image");
-            button4.ImageAlign = ContentAlignment.MiddleLeft;
-            button4.Location = new Point(379, 8);
-            button4.Name = "button4";
-            button4.Size = new Size(163, 45);
-            button4.TabIndex = 3;
-            button4.Text = "Manage Regstrations";
-            button4.TextAlign = ContentAlignment.MiddleRight;
-            button4.TextImageRelation = TextImageRelation.ImageBeforeText;
-            button4.UseVisualStyleBackColor = false;
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.White;
-            button2.Image = (Image)resources.GetObject("button2.Image");
-            button2.ImageAlign = ContentAlignment.MiddleLeft;
-            button2.Location = new Point(194, 8);
-            button2.Name = "button2";
-            button2.Size = new Size(140, 45);
-            button2.TabIndex = 2;
-            button2.Text = "Create New Event";
-            button2.TextAlign = ContentAlignment.MiddleRight;
-            button2.TextImageRelation = TextImageRelation.ImageBeforeText;
-            button2.UseVisualStyleBackColor = false;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(25, 38);
-            label7.Name = "label7";
-            label7.Size = new Size(132, 15);
-            label7.TabIndex = 1;
-            label7.Text = "common organizer task";
-            label7.Click += label7_Click;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label6.Location = new Point(14, 8);
-            label6.Name = "label6";
-            label6.Size = new Size(79, 17);
-            label6.TabIndex = 0;
-            label6.Text = "Quick action";
-            // 
-            // panel8
-            // 
-            panel8.Controls.Add(label23);
-            panel8.Controls.Add(label22);
-            panel8.Location = new Point(251, 326);
-            panel8.Name = "panel8";
-            panel8.Size = new Size(934, 64);
-            panel8.TabIndex = 4;
-            // 
-            // textBox1
-            // 
-            textBox1.BorderStyle = BorderStyle.FixedSingle;
-            textBox1.Location = new Point(251, 428);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(197, 23);
-            textBox1.TabIndex = 5;
-            textBox1.TextAlign = HorizontalAlignment.Center;
-            textBox1.TextChanged += textBox1_TextChanged;
-            // 
-            // label20
-            // 
-            label20.AutoSize = true;
-            label20.Location = new Point(251, 405);
-            label20.Name = "label20";
-            label20.Size = new Size(42, 15);
-            label20.TabIndex = 6;
-            label20.Text = "Search";
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(516, 428);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(151, 23);
-            comboBox1.TabIndex = 7;
-            // 
-            // button11
-            // 
-            button11.Location = new Point(0, 0);
-            button11.Name = "button11";
-            button11.Size = new Size(75, 23);
-            button11.TabIndex = 8;
-            button11.Text = "button11";
-            button11.UseVisualStyleBackColor = true;
-            // 
-            // button12
-            // 
-            button12.Location = new Point(8, 8);
-            button12.Name = "button12";
-            button12.Size = new Size(75, 23);
-            button12.TabIndex = 9;
-            button12.Text = "button12";
-            button12.UseVisualStyleBackColor = true;
-            // 
-            // button13
-            // 
-            button13.Location = new Point(702, 428);
-            button13.Name = "button13";
-            button13.Size = new Size(75, 23);
-            button13.TabIndex = 10;
-            button13.Text = "Search";
-            button13.UseVisualStyleBackColor = true;
-            // 
-            // button14
-            // 
-            button14.Location = new Point(898, 428);
-            button14.Name = "button14";
-            button14.Size = new Size(75, 23);
-            button14.TabIndex = 11;
-            button14.Text = "Reset";
-            button14.UseVisualStyleBackColor = true;
-            // 
-            // label21
-            // 
-            label21.AutoSize = true;
-            label21.Location = new Point(516, 405);
-            label21.Name = "label21";
-            label21.Size = new Size(39, 15);
-            label21.TabIndex = 12;
-            label21.Text = "Status";
-            // 
-            // label22
-            // 
-            label22.AutoSize = true;
-            label22.Location = new Point(33, 14);
-            label22.Name = "label22";
-            label22.Size = new Size(61, 15);
-            label22.TabIndex = 0;
-            label22.Text = "My Events";
-            // 
-            // label23
-            // 
-            label23.AutoSize = true;
-            label23.Location = new Point(41, 41);
-            label23.Name = "label23";
-            label23.Size = new Size(263, 15);
-            label23.TabIndex = 1;
-            label23.Text = "view and manage event created by your account";
-            label23.Click += label23_Click;
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { EventID, Column1, Column2, Column3, Column4, Column5 });
-            dataGridView1.Location = new Point(242, 467);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(932, 150);
-            dataGridView1.TabIndex = 13;
-            // 
-            // EventID
-            // 
-            EventID.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            EventID.HeaderText = "EventID";
-            EventID.Name = "EventID";
-            EventID.ReadOnly = true;
-            EventID.Width = 72;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Event Title";
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Event Date";
-            Column2.Name = "Column2";
-            Column2.ReadOnly = true;
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Location";
-            Column3.Name = "Column3";
-            Column3.ReadOnly = true;
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Capacity";
-            Column4.Name = "Column4";
-            Column4.ReadOnly = true;
-            // 
-            // Column5
-            // 
-            Column5.HeaderText = "Registered ";
-            Column5.Name = "Column5";
-            Column5.ReadOnly = true;
-            // 
-            // panel9
-            // 
-            panel9.Location = new Point(210, 650);
-            panel9.Name = "panel9";
-            panel9.Size = new Size(975, 59);
-            panel9.TabIndex = 14;
+            // lblDashboardTitle
+            // 
+            lblDashboardTitle.Font = new Font("Segoe UI", 25F);
+            lblDashboardTitle.Location = new Point(95, 12);
+            lblDashboardTitle.Name = "lblDashboardTitle";
+            lblDashboardTitle.Size = new Size(600, 48);
+            lblDashboardTitle.TabIndex = 0;
+            lblDashboardTitle.Text = "Organizer Dashboard";
+            // 
+            // lblSubtitle
+            // 
+            lblSubtitle.Location = new Point(116, 65);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(350, 25);
+            lblSubtitle.TabIndex = 1;
+            lblSubtitle.Text = "Manage Events and Participants";
+            // 
+            // lblWelcome
+            // 
+            lblWelcome.Location = new Point(800, 25);
+            lblWelcome.Name = "lblWelcome";
+            lblWelcome.Size = new Size(300, 30);
+            lblWelcome.TabIndex = 2;
+            lblWelcome.Text = "Welcome, Organizer";
+            lblWelcome.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // pnlSummary
+            // 
+            pnlSummary.BackColor = Color.FromArgb(224, 224, 224);
+            pnlSummary.Location = new Point(225, 115);
+            pnlSummary.Name = "pnlSummary";
+            pnlSummary.Size = new Size(967, 114);
+            pnlSummary.TabIndex = 2;
+            // 
+            // pnlMyEvents
+            // 
+            pnlMyEvents.BackColor = Color.FromArgb(245, 247, 251);
+            pnlMyEvents.Controls.Add(lblMyEventsSection);
+            pnlMyEvents.Controls.Add(lblMyEventsDescription);
+            pnlMyEvents.Controls.Add(lblSearch);
+            pnlMyEvents.Controls.Add(txtSearchEvent);
+            pnlMyEvents.Controls.Add(lblStatus);
+            pnlMyEvents.Controls.Add(cmbStatusFilter);
+            pnlMyEvents.Controls.Add(btnSearch);
+            pnlMyEvents.Controls.Add(btnReset);
+            pnlMyEvents.Controls.Add(dgvMyEvents);
+            pnlMyEvents.Location = new Point(225, 252);
+            pnlMyEvents.Name = "pnlMyEvents";
+            pnlMyEvents.Size = new Size(967, 408);
+            pnlMyEvents.TabIndex = 4;
+            // 
+            // lblMyEventsSection
+            // 
+            lblMyEventsSection.Font = new Font("Segoe UI", 12F);
+            lblMyEventsSection.Location = new Point(30, 8);
+            lblMyEventsSection.Name = "lblMyEventsSection";
+            lblMyEventsSection.Size = new Size(200, 28);
+            lblMyEventsSection.TabIndex = 0;
+            lblMyEventsSection.Text = "My Events";
+            // 
+            // lblMyEventsDescription
+            // 
+            lblMyEventsDescription.Location = new Point(38, 38);
+            lblMyEventsDescription.Name = "lblMyEventsDescription";
+            lblMyEventsDescription.Size = new Size(400, 23);
+            lblMyEventsDescription.TabIndex = 1;
+            lblMyEventsDescription.Text = "View and manage events created by your account";
+            // 
+            // lblSearch
+            // 
+            lblSearch.Location = new Point(10, 75);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(100, 22);
+            lblSearch.TabIndex = 2;
+            lblSearch.Text = "Search";
+            // 
+            // txtSearchEvent
+            // 
+            txtSearchEvent.Location = new Point(10, 100);
+            txtSearchEvent.Name = "txtSearchEvent";
+            txtSearchEvent.Size = new Size(197, 23);
+            txtSearchEvent.TabIndex = 3;
+            // 
+            // lblStatus
+            // 
+            lblStatus.Location = new Point(275, 75);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(100, 22);
+            lblStatus.TabIndex = 4;
+            lblStatus.Text = "Status";
+            // 
+            // cmbStatusFilter
+            // 
+            cmbStatusFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbStatusFilter.Location = new Point(275, 100);
+            cmbStatusFilter.Name = "cmbStatusFilter";
+            cmbStatusFilter.Size = new Size(160, 23);
+            cmbStatusFilter.TabIndex = 5;
+            // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(465, 100);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(85, 27);
+            btnSearch.TabIndex = 6;
+            btnSearch.Text = "Search";
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // btnReset
+            // 
+            btnReset.Location = new Point(650, 100);
+            btnReset.Name = "btnReset";
+            btnReset.Size = new Size(85, 27);
+            btnReset.TabIndex = 7;
+            btnReset.Text = "Reset";
+            btnReset.Click += btnReset_Click;
+            // 
+            // dgvMyEvents
+            // 
+            dgvMyEvents.AllowUserToAddRows = false;
+            dgvMyEvents.AllowUserToDeleteRows = false;
+            dgvMyEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvMyEvents.BackgroundColor = Color.White;
+            dgvMyEvents.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5, dataGridViewTextBoxColumn6, dataGridViewTextBoxColumn7 });
+            dgvMyEvents.Location = new Point(0, 140);
+            dgvMyEvents.MultiSelect = false;
+            dgvMyEvents.Name = "dgvMyEvents";
+            dgvMyEvents.ReadOnly = true;
+            dgvMyEvents.RowHeadersWidth = 30;
+            dgvMyEvents.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvMyEvents.Size = new Size(930, 195);
+            dgvMyEvents.TabIndex = 8;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.HeaderText = "Event ID";
+            dataGridViewTextBoxColumn1.Name = "EventId";
+            dataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.HeaderText = "Event Title";
+            dataGridViewTextBoxColumn2.Name = "EventTitle";
+            dataGridViewTextBoxColumn2.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.HeaderText = "Event Date";
+            dataGridViewTextBoxColumn3.Name = "EventDate";
+            dataGridViewTextBoxColumn3.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewTextBoxColumn4.HeaderText = "Location";
+            dataGridViewTextBoxColumn4.Name = "Location";
+            dataGridViewTextBoxColumn4.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            dataGridViewTextBoxColumn5.HeaderText = "Capacity";
+            dataGridViewTextBoxColumn5.Name = "Capacity";
+            dataGridViewTextBoxColumn5.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn6
+            // 
+            dataGridViewTextBoxColumn6.HeaderText = "Registered";
+            dataGridViewTextBoxColumn6.Name = "Registered";
+            dataGridViewTextBoxColumn6.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn7
+            // 
+            dataGridViewTextBoxColumn7.HeaderText = "Status";
+            dataGridViewTextBoxColumn7.Name = "Status";
+            dataGridViewTextBoxColumn7.ReadOnly = true;
+            // 
+            // pnlRegistrations
+            // 
+            pnlRegistrations.BackColor = Color.White;
+            pnlRegistrations.Controls.Add(lblRegistrationTitle);
+            pnlRegistrations.Controls.Add(lblRegistrationSubtitle);
+            pnlRegistrations.Controls.Add(lblRegistrationEvent);
+            pnlRegistrations.Controls.Add(cmbRegistrationEvent);
+            pnlRegistrations.Controls.Add(btnRegisterParticipant);
+            pnlRegistrations.Controls.Add(lblRegistrationSummary);
+            pnlRegistrations.Controls.Add(dgvRegistrations);
+            pnlRegistrations.Location = new Point(225, 115);
+            pnlRegistrations.Name = "pnlRegistrations";
+            pnlRegistrations.Size = new Size(967, 545);
+            pnlRegistrations.TabIndex = 5;
+            pnlRegistrations.Visible = false;
+            // 
+            // lblRegistrationTitle
+            // 
+            lblRegistrationTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblRegistrationTitle.Location = new Point(24, 20);
+            lblRegistrationTitle.Name = "lblRegistrationTitle";
+            lblRegistrationTitle.Size = new Size(600, 32);
+            lblRegistrationTitle.TabIndex = 0;
+            lblRegistrationTitle.Text = "Participant Registrations";
+            // 
+            // lblRegistrationSubtitle
+            // 
+            lblRegistrationSubtitle.Location = new Point(26, 56);
+            lblRegistrationSubtitle.Name = "lblRegistrationSubtitle";
+            lblRegistrationSubtitle.Size = new Size(800, 24);
+            lblRegistrationSubtitle.TabIndex = 1;
+            lblRegistrationSubtitle.Text = "Select one of your published events to view or register participants.";
+            // 
+            // lblRegistrationEvent
+            // 
+            lblRegistrationEvent.Location = new Point(26, 100);
+            lblRegistrationEvent.Name = "lblRegistrationEvent";
+            lblRegistrationEvent.Size = new Size(100, 24);
+            lblRegistrationEvent.TabIndex = 2;
+            lblRegistrationEvent.Text = "Event";
+            // 
+            // cmbRegistrationEvent
+            // 
+            cmbRegistrationEvent.DisplayMember = "Title";
+            cmbRegistrationEvent.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbRegistrationEvent.Location = new Point(26, 126);
+            cmbRegistrationEvent.Name = "cmbRegistrationEvent";
+            cmbRegistrationEvent.Size = new Size(440, 23);
+            cmbRegistrationEvent.TabIndex = 3;
+            cmbRegistrationEvent.SelectedIndexChanged += RegistrationEventSelector_SelectedIndexChanged;
+            // 
+            // btnRegisterParticipant
+            // 
+            btnRegisterParticipant.BackColor = Color.FromArgb(36, 87, 197);
+            btnRegisterParticipant.FlatAppearance.BorderSize = 0;
+            btnRegisterParticipant.FlatStyle = FlatStyle.Flat;
+            btnRegisterParticipant.ForeColor = Color.White;
+            btnRegisterParticipant.Location = new Point(750, 120);
+            btnRegisterParticipant.Name = "btnRegisterParticipant";
+            btnRegisterParticipant.Size = new Size(190, 38);
+            btnRegisterParticipant.TabIndex = 4;
+            btnRegisterParticipant.Text = "Register Participant";
+            btnRegisterParticipant.UseVisualStyleBackColor = false;
+            btnRegisterParticipant.Click += RegisterParticipant_Click;
+            // 
+            // lblRegistrationSummary
+            // 
+            lblRegistrationSummary.ForeColor = Color.FromArgb(91, 111, 145);
+            lblRegistrationSummary.Location = new Point(26, 165);
+            lblRegistrationSummary.Name = "lblRegistrationSummary";
+            lblRegistrationSummary.Size = new Size(700, 24);
+            lblRegistrationSummary.TabIndex = 5;
+            // 
+            // dgvRegistrations
+            // 
+            dgvRegistrations.AllowUserToAddRows = false;
+            dgvRegistrations.AllowUserToDeleteRows = false;
+            dgvRegistrations.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvRegistrations.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvRegistrations.BackgroundColor = Color.White;
+            dgvRegistrations.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn8, dataGridViewTextBoxColumn9, dataGridViewTextBoxColumn10, dataGridViewTextBoxColumn11 });
+            dgvRegistrations.Location = new Point(24, 195);
+            dgvRegistrations.MultiSelect = false;
+            dgvRegistrations.Name = "dgvRegistrations";
+            dgvRegistrations.ReadOnly = true;
+            dgvRegistrations.RowHeadersVisible = false;
+            dgvRegistrations.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvRegistrations.Size = new Size(916, 320);
+            dgvRegistrations.TabIndex = 6;
+            // 
+            // pnlAttendance
+            // 
+            pnlAttendance.BackColor = Color.White;
+            pnlAttendance.Controls.Add(lblAttendanceTitle);
+            pnlAttendance.Controls.Add(lblAttendanceSubtitle);
+            pnlAttendance.Controls.Add(lblAttendanceEvent);
+            pnlAttendance.Controls.Add(cmbAttendanceEvent);
+            pnlAttendance.Controls.Add(btnMarkPresent);
+            pnlAttendance.Controls.Add(btnMarkAbsent);
+            pnlAttendance.Controls.Add(btnClearAttendance);
+            pnlAttendance.Controls.Add(lblAttendanceSummary);
+            pnlAttendance.Controls.Add(dgvAttendance);
+            pnlAttendance.Location = new Point(225, 115);
+            pnlAttendance.Name = "pnlAttendance";
+            pnlAttendance.Size = new Size(967, 545);
+            pnlAttendance.TabIndex = 6;
+            pnlAttendance.Visible = false;
+            // 
+            // lblAttendanceTitle
+            // 
+            lblAttendanceTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblAttendanceTitle.Location = new Point(24, 20);
+            lblAttendanceTitle.Name = "lblAttendanceTitle";
+            lblAttendanceTitle.Size = new Size(600, 32);
+            lblAttendanceTitle.TabIndex = 0;
+            lblAttendanceTitle.Text = "Attendance";
+            // 
+            // lblAttendanceSubtitle
+            // 
+            lblAttendanceSubtitle.Location = new Point(26, 56);
+            lblAttendanceSubtitle.Name = "lblAttendanceSubtitle";
+            lblAttendanceSubtitle.Size = new Size(800, 24);
+            lblAttendanceSubtitle.TabIndex = 1;
+            lblAttendanceSubtitle.Text = "Select an event and mark a participant's attendance.";
+            // 
+            // lblAttendanceEvent
+            // 
+            lblAttendanceEvent.Location = new Point(26, 100);
+            lblAttendanceEvent.Name = "lblAttendanceEvent";
+            lblAttendanceEvent.Size = new Size(100, 24);
+            lblAttendanceEvent.TabIndex = 2;
+            lblAttendanceEvent.Text = "Event";
+            // 
+            // cmbAttendanceEvent
+            // 
+            cmbAttendanceEvent.DisplayMember = "Title";
+            cmbAttendanceEvent.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbAttendanceEvent.Location = new Point(26, 126);
+            cmbAttendanceEvent.Name = "cmbAttendanceEvent";
+            cmbAttendanceEvent.Size = new Size(440, 23);
+            cmbAttendanceEvent.TabIndex = 3;
+            cmbAttendanceEvent.SelectedIndexChanged += AttendanceEventSelector_SelectedIndexChanged;
+            // 
+            // btnMarkPresent
+            // 
+            btnMarkPresent.BackColor = Color.FromArgb(36, 87, 197);
+            btnMarkPresent.FlatStyle = FlatStyle.Flat;
+            btnMarkPresent.ForeColor = Color.White;
+            btnMarkPresent.Location = new Point(590, 122);
+            btnMarkPresent.Name = "btnMarkPresent";
+            btnMarkPresent.Size = new Size(115, 36);
+            btnMarkPresent.TabIndex = 4;
+            btnMarkPresent.Text = "Mark Present";
+            btnMarkPresent.UseVisualStyleBackColor = false;
+            btnMarkPresent.Click += SetSelectedAttendance_Click;
+            // 
+            // btnMarkAbsent
+            // 
+            btnMarkAbsent.BackColor = Color.FromArgb(36, 87, 197);
+            btnMarkAbsent.FlatStyle = FlatStyle.Flat;
+            btnMarkAbsent.ForeColor = Color.White;
+            btnMarkAbsent.Location = new Point(715, 122);
+            btnMarkAbsent.Name = "btnMarkAbsent";
+            btnMarkAbsent.Size = new Size(115, 36);
+            btnMarkAbsent.TabIndex = 5;
+            btnMarkAbsent.Text = "Mark Absent";
+            btnMarkAbsent.UseVisualStyleBackColor = false;
+            btnMarkAbsent.Click += SetSelectedAttendance_Click;
+            // 
+            // btnClearAttendance
+            // 
+            btnClearAttendance.BackColor = Color.FromArgb(36, 87, 197);
+            btnClearAttendance.FlatStyle = FlatStyle.Flat;
+            btnClearAttendance.ForeColor = Color.White;
+            btnClearAttendance.Location = new Point(840, 122);
+            btnClearAttendance.Name = "btnClearAttendance";
+            btnClearAttendance.Size = new Size(100, 36);
+            btnClearAttendance.TabIndex = 6;
+            btnClearAttendance.Text = "Clear Mark";
+            btnClearAttendance.UseVisualStyleBackColor = false;
+            btnClearAttendance.Click += SetSelectedAttendance_Click;
+            // 
+            // lblAttendanceSummary
+            // 
+            lblAttendanceSummary.ForeColor = Color.FromArgb(91, 111, 145);
+            lblAttendanceSummary.Location = new Point(26, 165);
+            lblAttendanceSummary.Name = "lblAttendanceSummary";
+            lblAttendanceSummary.Size = new Size(900, 24);
+            lblAttendanceSummary.TabIndex = 7;
+            // 
+            // dgvAttendance
+            // 
+            dgvAttendance.AllowUserToAddRows = false;
+            dgvAttendance.AllowUserToDeleteRows = false;
+            dgvAttendance.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvAttendance.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAttendance.BackgroundColor = Color.White;
+            dgvAttendance.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn12, dataGridViewTextBoxColumn13, dataGridViewTextBoxColumn14, dataGridViewTextBoxColumn15 });
+            dgvAttendance.Location = new Point(24, 195);
+            dgvAttendance.MultiSelect = false;
+            dgvAttendance.Name = "dgvAttendance";
+            dgvAttendance.ReadOnly = true;
+            dgvAttendance.RowHeadersVisible = false;
+            dgvAttendance.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvAttendance.Size = new Size(916, 320);
+            dgvAttendance.TabIndex = 8;
+            // 
+            // pnlReports
+            // 
+            pnlReports.BackColor = Color.White;
+            pnlReports.Controls.Add(lblReportsTitle);
+            pnlReports.Controls.Add(lblReportsSubtitle);
+            pnlReports.Controls.Add(lblReportSummary);
+            pnlReports.Controls.Add(dgvReports);
+            pnlReports.Location = new Point(225, 115);
+            pnlReports.Name = "pnlReports";
+            pnlReports.Size = new Size(967, 545);
+            pnlReports.TabIndex = 7;
+            pnlReports.Visible = false;
+            // 
+            // lblReportsTitle
+            // 
+            lblReportsTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblReportsTitle.Location = new Point(24, 20);
+            lblReportsTitle.Name = "lblReportsTitle";
+            lblReportsTitle.Size = new Size(600, 32);
+            lblReportsTitle.TabIndex = 0;
+            lblReportsTitle.Text = "My Reports";
+            // 
+            // lblReportsSubtitle
+            // 
+            lblReportsSubtitle.Location = new Point(26, 56);
+            lblReportsSubtitle.Name = "lblReportsSubtitle";
+            lblReportsSubtitle.Size = new Size(800, 24);
+            lblReportsSubtitle.TabIndex = 1;
+            lblReportsSubtitle.Text = "Registration and attendance totals for your events.";
+            // 
+            // lblReportSummary
+            // 
+            lblReportSummary.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblReportSummary.Location = new Point(26, 82);
+            lblReportSummary.Name = "lblReportSummary";
+            lblReportSummary.Size = new Size(900, 24);
+            lblReportSummary.TabIndex = 2;
+            // 
+            // dgvReports
+            // 
+            dgvReports.AllowUserToAddRows = false;
+            dgvReports.AllowUserToDeleteRows = false;
+            dgvReports.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvReports.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvReports.BackgroundColor = Color.White;
+            dgvReports.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn16, dataGridViewTextBoxColumn17, dataGridViewTextBoxColumn18, dataGridViewTextBoxColumn19, dataGridViewTextBoxColumn20, dataGridViewTextBoxColumn21, dataGridViewTextBoxColumn22 });
+            dgvReports.Location = new Point(24, 115);
+            dgvReports.MultiSelect = false;
+            dgvReports.Name = "dgvReports";
+            dgvReports.ReadOnly = true;
+            dgvReports.RowHeadersVisible = false;
+            dgvReports.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvReports.Size = new Size(916, 400);
+            dgvReports.TabIndex = 3;
+            // 
+            // lblMyEventsTitle
+            // 
+            lblMyEventsTitle.Location = new Point(0, 0);
+            lblMyEventsTitle.Name = "lblMyEventsTitle";
+            lblMyEventsTitle.Size = new Size(100, 23);
+            lblMyEventsTitle.TabIndex = 0;
+            // 
+            // lblPublishedTitle
+            // 
+            lblPublishedTitle.Location = new Point(0, 0);
+            lblPublishedTitle.Name = "lblPublishedTitle";
+            lblPublishedTitle.Size = new Size(100, 23);
+            lblPublishedTitle.TabIndex = 0;
+            // 
+            // lblRegistrationsTitle
+            // 
+            lblRegistrationsTitle.Location = new Point(0, 0);
+            lblRegistrationsTitle.Name = "lblRegistrationsTitle";
+            lblRegistrationsTitle.Size = new Size(100, 23);
+            lblRegistrationsTitle.TabIndex = 0;
+            // 
+            // lblUpcomingTitle
+            // 
+            lblUpcomingTitle.Location = new Point(0, 0);
+            lblUpcomingTitle.Name = "lblUpcomingTitle";
+            lblUpcomingTitle.Size = new Size(100, 23);
+            lblUpcomingTitle.TabIndex = 0;
+            // 
+            // lblMyEventsCount
+            // 
+            lblMyEventsCount.Location = new Point(0, 0);
+            lblMyEventsCount.Name = "lblMyEventsCount";
+            lblMyEventsCount.Size = new Size(100, 23);
+            lblMyEventsCount.TabIndex = 0;
+            // 
+            // lblPublishedEventsCount
+            // 
+            lblPublishedEventsCount.Location = new Point(0, 0);
+            lblPublishedEventsCount.Name = "lblPublishedEventsCount";
+            lblPublishedEventsCount.Size = new Size(100, 23);
+            lblPublishedEventsCount.TabIndex = 0;
+            // 
+            // lblTotalRegistrations
+            // 
+            lblTotalRegistrations.Location = new Point(0, 0);
+            lblTotalRegistrations.Name = "lblTotalRegistrations";
+            lblTotalRegistrations.Size = new Size(100, 23);
+            lblTotalRegistrations.TabIndex = 0;
+            // 
+            // lblUpcomingEventsCount
+            // 
+            lblUpcomingEventsCount.Location = new Point(0, 0);
+            lblUpcomingEventsCount.Name = "lblUpcomingEventsCount";
+            lblUpcomingEventsCount.Size = new Size(100, 23);
+            lblUpcomingEventsCount.TabIndex = 0;
+            // 
+            // dataGridViewTextBoxColumn8
+            // 
+            dataGridViewTextBoxColumn8.HeaderText = "Participant";
+            dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
+            dataGridViewTextBoxColumn8.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn9
+            // 
+            dataGridViewTextBoxColumn9.HeaderText = "Email";
+            dataGridViewTextBoxColumn9.Name = "dataGridViewTextBoxColumn9";
+            dataGridViewTextBoxColumn9.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn10
+            // 
+            dataGridViewTextBoxColumn10.HeaderText = "Phone";
+            dataGridViewTextBoxColumn10.Name = "dataGridViewTextBoxColumn10";
+            dataGridViewTextBoxColumn10.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn11
+            // 
+            dataGridViewTextBoxColumn11.HeaderText = "Registered";
+            dataGridViewTextBoxColumn11.Name = "dataGridViewTextBoxColumn11";
+            dataGridViewTextBoxColumn11.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn12
+            // 
+            dataGridViewTextBoxColumn12.HeaderText = "Participant";
+            dataGridViewTextBoxColumn12.Name = "dataGridViewTextBoxColumn12";
+            dataGridViewTextBoxColumn12.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn13
+            // 
+            dataGridViewTextBoxColumn13.HeaderText = "Email";
+            dataGridViewTextBoxColumn13.Name = "dataGridViewTextBoxColumn13";
+            dataGridViewTextBoxColumn13.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn14
+            // 
+            dataGridViewTextBoxColumn14.HeaderText = "Attendance";
+            dataGridViewTextBoxColumn14.Name = "dataGridViewTextBoxColumn14";
+            dataGridViewTextBoxColumn14.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn15
+            // 
+            dataGridViewTextBoxColumn15.HeaderText = "Registered";
+            dataGridViewTextBoxColumn15.Name = "dataGridViewTextBoxColumn15";
+            dataGridViewTextBoxColumn15.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn16
+            // 
+            dataGridViewTextBoxColumn16.HeaderText = "Event";
+            dataGridViewTextBoxColumn16.Name = "dataGridViewTextBoxColumn16";
+            dataGridViewTextBoxColumn16.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn17
+            // 
+            dataGridViewTextBoxColumn17.HeaderText = "Registrations";
+            dataGridViewTextBoxColumn17.Name = "dataGridViewTextBoxColumn17";
+            dataGridViewTextBoxColumn17.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn18
+            // 
+            dataGridViewTextBoxColumn18.HeaderText = "Present";
+            dataGridViewTextBoxColumn18.Name = "dataGridViewTextBoxColumn18";
+            dataGridViewTextBoxColumn18.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn19
+            // 
+            dataGridViewTextBoxColumn19.HeaderText = "Absent";
+            dataGridViewTextBoxColumn19.Name = "dataGridViewTextBoxColumn19";
+            dataGridViewTextBoxColumn19.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn20
+            // 
+            dataGridViewTextBoxColumn20.HeaderText = "Not Marked";
+            dataGridViewTextBoxColumn20.Name = "dataGridViewTextBoxColumn20";
+            dataGridViewTextBoxColumn20.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn21
+            // 
+            dataGridViewTextBoxColumn21.HeaderText = "Attendance Rate";
+            dataGridViewTextBoxColumn21.Name = "dataGridViewTextBoxColumn21";
+            dataGridViewTextBoxColumn21.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn22
+            // 
+            dataGridViewTextBoxColumn22.HeaderText = "Event Status";
+            dataGridViewTextBoxColumn22.Name = "dataGridViewTextBoxColumn22";
+            dataGridViewTextBoxColumn22.ReadOnly = true;
             // 
             // OrganizerDashboardForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 247, 251);
-            ClientSize = new Size(1184, 711);
-            Controls.Add(panel9);
-            Controls.Add(dataGridView1);
-            Controls.Add(label21);
-            Controls.Add(button14);
-            Controls.Add(button13);
-            Controls.Add(button12);
-            Controls.Add(button11);
-            Controls.Add(comboBox1);
-            Controls.Add(label20);
-            Controls.Add(textBox1);
-            Controls.Add(panel8);
-            Controls.Add(panel7);
-            Controls.Add(panel1);
-            Controls.Add(pnlHeader);
+            ClientSize = new Size(1339, 687);
             Controls.Add(pnlSidebar);
+            Controls.Add(pnlHeader);
+            Controls.Add(pnlSummary);
+            Controls.Add(pnlMyEvents);
+            Controls.Add(pnlRegistrations);
+            Controls.Add(pnlAttendance);
+            Controls.Add(pnlReports);
+            Font = new Font("Segoe UI", 9F);
+            MinimumSize = new Size(1100, 650);
             Name = "OrganizerDashboardForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "OrganizerDashboardForm";
-            ((System.ComponentModel.ISupportInitialize)bindingSource1).EndInit();
             pnlSidebar.ResumeLayout(false);
-            pnlSidebar.PerformLayout();
             pnlHeader.ResumeLayout(false);
-            pnlHeader.PerformLayout();
-            panel1.ResumeLayout(false);
-            panel5.ResumeLayout(false);
-            panel5.PerformLayout();
-            panel4.ResumeLayout(false);
-            panel4.PerformLayout();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            panel7.ResumeLayout(false);
-            panel7.PerformLayout();
-            panel8.ResumeLayout(false);
-            panel8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            pnlMyEvents.ResumeLayout(false);
+            pnlMyEvents.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvMyEvents).EndInit();
+            pnlRegistrations.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvRegistrations).EndInit();
+            pnlAttendance.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvAttendance).EndInit();
+            pnlReports.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvReports).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
-        #endregion
+        private void AddSummaryCard(
+            System.Windows.Forms.Panel parent,
+            int left,
+            string title,
+            System.Windows.Forms.Label countLabel,
+            string description)
+        {
+            var card = new System.Windows.Forms.Panel
+            {
+                Location = new System.Drawing.Point(left, 15),
+                Size = new System.Drawing.Size(215, 82),
+                BackColor = System.Drawing.Color.White
+            };
 
-        private BindingSource bindingSource1;
-        private Panel pnlSidebar;
-        private Panel pnlHeader;
-        private Panel panel1;
-        private Label label1;
-        private Label label2;
-        private Button btnRegistrations;
-        private Button btnAttendance;
-        private Button btnMyEvents;
-        private Button btnDashboard;
-        private Button btnCreateEvent;
-        private Button btnMyReports;
-        private Label label3;
-        private Button button3;
-        private Button button1;
-        private Label label5;
-        private Label label4;
-        private Panel panel4;
-        private Panel panel3;
-        private Panel panel2;
-        private Panel panel5;
-        private Panel panel6;
-        private Panel panel7;
-        private Button button6;
-        private Button button5;
-        private Button button4;
-        private Button button2;
-        private Label label7;
-        private Label label6;
-        private Button button10;
-        private Label label19;
-        private Label label18;
-        private Label label17;
-        private Button button9;
-        private Label label16;
-        private Label label15;
-        private Label label14;
-        private Button button8;
-        private Label label13;
-        private Label label12;
-        private Label label11;
-        private Button button7;
-        private Label label10;
-        private Label label9;
-        private Label label8;
-        private Panel panel8;
-        private TextBox textBox1;
-        private Label label20;
-        private Label label23;
-        private Label label22;
-        private ComboBox comboBox1;
-        private Button button11;
-        private Button button12;
-        private Button button13;
-        private Button button14;
-        private Label label21;
-        private DataGridView dataGridView1;
-        private DataGridViewTextBoxColumn EventID;
-        private DataGridViewTextBoxColumn Column1;
-        private DataGridViewTextBoxColumn Column2;
-        private DataGridViewTextBoxColumn Column3;
-        private DataGridViewTextBoxColumn Column4;
-        private DataGridViewTextBoxColumn Column5;
-        private Panel panel9;
+            var titleLabel = new System.Windows.Forms.Label
+            {
+                Text = title,
+                Location = new System.Drawing.Point(12, 8),
+                Size = new System.Drawing.Size(190, 20),
+                Font = new System.Drawing.Font("Segoe UI", 9F)
+            };
+
+            countLabel.Text = "0";
+            countLabel.Location =
+                new System.Drawing.Point(12, 30);
+            countLabel.Size =
+                new System.Drawing.Size(80, 25);
+            countLabel.Font = new System.Drawing.Font(
+                "Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+
+            var descriptionLabel = new System.Windows.Forms.Label
+            {
+                Text = description,
+                Location = new System.Drawing.Point(12, 56),
+                Size = new System.Drawing.Size(190, 20),
+                Font = new System.Drawing.Font("Segoe UI", 8F)
+            };
+
+            card.Controls.Add(titleLabel);
+            card.Controls.Add(countLabel);
+            card.Controls.Add(descriptionLabel);
+
+            parent.Controls.Add(card);
+        }
+
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn9;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn10;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn11;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn12;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn13;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn14;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn15;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn16;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn17;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn18;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn19;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn20;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn21;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn22;
     }
 }
+
+
