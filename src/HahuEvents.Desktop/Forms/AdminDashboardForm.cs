@@ -435,13 +435,15 @@ namespace HahuEvents.Desktop.Forms
 
         private void ApplyEventFilters()
         {
-            string searchText = txtSearchEvent.Text.Trim();
+            string titleSearch = txtSearchEvent.Text.Trim();
+            string locationSearch = txtSearchLocation.Text.Trim();
             string selectedStatus = cmbStatusFilter.Text;
             string selectedOrganizer = cmbOrganizerFilter.Text;
             var filteredEvents = _allEvents.Where(eventItem =>
-                (string.IsNullOrWhiteSpace(searchText) ||
-                 eventItem.Title.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                 eventItem.Location.Contains(searchText, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrWhiteSpace(titleSearch) ||
+                 eventItem.Title.Contains(titleSearch, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrWhiteSpace(locationSearch) ||
+                 eventItem.Location.Contains(locationSearch, StringComparison.OrdinalIgnoreCase)) &&
                 (selectedStatus == "All" ||
                  eventItem.Status.Equals(selectedStatus, StringComparison.OrdinalIgnoreCase)) &&
                 (selectedOrganizer == "All" ||
@@ -565,6 +567,7 @@ namespace HahuEvents.Desktop.Forms
         private void btnReset_Click(object sender, EventArgs e)
         {
             txtSearchEvent.Clear();
+            txtSearchLocation.Clear();
             cmbOrganizerFilter.SelectedIndex = 0;
             cmbStatusFilter.SelectedIndex = 0;
             dtpStartDate.Checked = false;
