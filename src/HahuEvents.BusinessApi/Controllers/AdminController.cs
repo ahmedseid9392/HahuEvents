@@ -32,4 +32,21 @@ public sealed class AdminController : ControllerBase
     {
         return Ok(await _adminDashboardService.GetOrganizersAsync(cancellationToken));
     }
+
+    [HttpPut("organizers/{id:int}/status")]
+    [ProducesResponseType(typeof(AdminOrganizerDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<AdminOrganizerDto>> UpdateOrganizerStatus(
+        int id,
+        UpdateOrganizerStatusDto request,
+        CancellationToken cancellationToken)
+    {
+        var organizer = await _adminDashboardService.UpdateOrganizerStatusAsync(
+            id,
+            request.IsActive!.Value,
+            cancellationToken);
+
+        return organizer is null ? NotFound() : Ok(organizer);
+    }
 }
