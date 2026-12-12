@@ -30,14 +30,14 @@ namespace HahuEvents.Desktop.Forms
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminDashboardForm));
             pnlSidebar = new Panel();
-            button6 = new Button();
+            lblMenuTitle = new Label();
             pictureBox1 = new PictureBox();
-            button5 = new Button();
             button4 = new Button();
             button3 = new Button();
             button2 = new Button();
             button1 = new Button();
             label1 = new Label();
+            btnLogout = new Button();
             pnlHeader = new Panel();
             label4 = new Label();
             label3 = new Label();
@@ -62,8 +62,8 @@ namespace HahuEvents.Desktop.Forms
             dtpStartDate = new DateTimePicker();
             cmbStatusFilter = new ComboBox();
             cmbOrganizerFilter = new ComboBox();
-            txtSearchEvent = new TextBox();
             txtSearchLocation = new TextBox();
+            txtSearchEvent = new TextBox();
             pnlSummaryCards = new Panel();
             panel3 = new Panel();
             label11 = new Label();
@@ -94,32 +94,28 @@ namespace HahuEvents.Desktop.Forms
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.White;
-            pnlSidebar.Controls.Add(button6);
-            pnlSidebar.Controls.Add(pictureBox1);
-            pnlSidebar.Controls.Add(button5);
-            pnlSidebar.Controls.Add(button4);
-            pnlSidebar.Controls.Add(button3);
-            pnlSidebar.Controls.Add(button2);
-            pnlSidebar.Controls.Add(button1);
             pnlSidebar.Controls.Add(label1);
+            pnlSidebar.Controls.Add(lblMenuTitle);
+            pnlSidebar.Controls.Add(button1);
+            pnlSidebar.Controls.Add(button2);
+            pnlSidebar.Controls.Add(button3);
+            pnlSidebar.Controls.Add(button4);
+            pnlSidebar.Controls.Add(btnLogout);
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 0);
-            pnlSidebar.Margin = new Padding(3, 2, 3, 2);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(192, 527);
+            pnlSidebar.Size = new Size(200, 527);
             pnlSidebar.TabIndex = 0;
             // 
-            // button6
+            // lblMenuTitle
             // 
-            button6.BackColor = Color.DodgerBlue;
-            button6.Cursor = Cursors.Hand;
-            button6.Image = (Image)resources.GetObject("button6.Image");
-            button6.Location = new Point(10, 18);
-            button6.Name = "button6";
-            button6.Size = new Size(41, 38);
-            button6.TabIndex = 10;
-            button6.UseVisualStyleBackColor = false;
-            button6.Click += button6_Click;
+            lblMenuTitle.Font = new Font("Segoe UI", 8F);
+            lblMenuTitle.ForeColor = Color.FromArgb(102, 112, 133);
+            lblMenuTitle.Location = new Point(8, 103);
+            lblMenuTitle.Name = "lblMenuTitle";
+            lblMenuTitle.Size = new Size(180, 25);
+            lblMenuTitle.TabIndex = 1;
+            lblMenuTitle.Text = "ADMIN MENU";
             // 
             // pictureBox1
             // 
@@ -130,73 +126,65 @@ namespace HahuEvents.Desktop.Forms
             pictureBox1.TabIndex = 6;
             pictureBox1.TabStop = false;
             // 
-            // button5
-            // 
-            button5.FlatStyle = FlatStyle.Flat;
-            button5.ForeColor = Color.FromArgb(102, 112, 133);
-            button5.Location = new Point(10, 218);
-            button5.Margin = new Padding(3, 2, 3, 2);
-            button5.Name = "button5";
-            button5.Size = new Size(172, 27);
-            button5.TabIndex = 5;
-            button5.Text = "System Settings";
-            button5.TextAlign = ContentAlignment.MiddleLeft;
-            button5.UseVisualStyleBackColor = true;
-            // 
             // button4
             // 
+            button4.BackColor = Color.White;
+            button4.FlatAppearance.BorderSize = 0;
             button4.FlatStyle = FlatStyle.Flat;
-            button4.ForeColor = Color.FromArgb(102, 112, 133);
-            button4.Location = new Point(10, 180);
-            button4.Margin = new Padding(3, 2, 3, 2);
+            button4.ForeColor = Color.FromArgb(91, 111, 145);
+            button4.Location = new Point(5, 335);
             button4.Name = "button4";
-            button4.Size = new Size(172, 27);
+            button4.Padding = new Padding(12, 0, 0, 0);
+            button4.Size = new Size(175, 42);
             button4.TabIndex = 4;
             button4.Text = "System Reports";
             button4.TextAlign = ContentAlignment.MiddleLeft;
-            button4.UseVisualStyleBackColor = true;
+            button4.UseVisualStyleBackColor = false;
             // 
             // button3
             // 
+            button3.BackColor = Color.White;
+            button3.FlatAppearance.BorderSize = 0;
             button3.FlatStyle = FlatStyle.Flat;
-            button3.ForeColor = Color.FromArgb(102, 112, 133);
-            button3.Location = new Point(10, 142);
-            button3.Margin = new Padding(3, 2, 3, 2);
+            button3.ForeColor = Color.FromArgb(91, 111, 145);
+            button3.Location = new Point(5, 270);
             button3.Name = "button3";
-            button3.Size = new Size(172, 27);
+            button3.Padding = new Padding(12, 0, 0, 0);
+            button3.Size = new Size(175, 42);
             button3.TabIndex = 3;
             button3.Text = "Manage Organizers";
             button3.TextAlign = ContentAlignment.MiddleLeft;
-            button3.UseVisualStyleBackColor = true;
+            button3.UseVisualStyleBackColor = false;
             button3.Click += button3_Click;
             // 
             // button2
             // 
+            button2.BackColor = Color.White;
             button2.Cursor = Cursors.Hand;
             button2.FlatAppearance.BorderSize = 0;
             button2.FlatStyle = FlatStyle.Flat;
-            button2.ForeColor = Color.FromArgb(102, 112, 133);
-            button2.Location = new Point(10, 104);
-            button2.Margin = new Padding(3, 2, 3, 2);
+            button2.ForeColor = Color.FromArgb(91, 111, 145);
+            button2.Location = new Point(5, 205);
             button2.Name = "button2";
-            button2.Size = new Size(172, 27);
+            button2.Padding = new Padding(12, 0, 0, 0);
+            button2.Size = new Size(175, 42);
             button2.TabIndex = 2;
             button2.Text = "All Events";
             button2.TextAlign = ContentAlignment.MiddleLeft;
-            button2.UseVisualStyleBackColor = true;
+            button2.UseVisualStyleBackColor = false;
             button2.Click += button2_Click;
             // 
             // button1
             // 
-            button1.BackColor = Color.RoyalBlue;
+            button1.BackColor = Color.FromArgb(36, 87, 197);
             button1.Cursor = Cursors.Hand;
             button1.FlatAppearance.BorderSize = 0;
             button1.FlatStyle = FlatStyle.Flat;
-            button1.ForeColor = SystemColors.Control;
-            button1.Location = new Point(10, 67);
-            button1.Margin = new Padding(3, 2, 3, 2);
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(5, 140);
             button1.Name = "button1";
-            button1.Size = new Size(172, 27);
+            button1.Padding = new Padding(12, 0, 0, 0);
+            button1.Size = new Size(175, 42);
             button1.TabIndex = 1;
             button1.Text = "Dashboard";
             button1.TextAlign = ContentAlignment.MiddleLeft;
@@ -205,15 +193,31 @@ namespace HahuEvents.Desktop.Forms
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.Cursor = Cursors.Hand;
-            label1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            label1.Location = new Point(53, 27);
+            label1.Font = new Font("Segoe UI", 15F);
+            label1.ForeColor = Color.FromArgb(91, 111, 145);
+            label1.Location = new Point(12, 25);
             label1.Name = "label1";
-            label1.Size = new Size(86, 19);
+            label1.Size = new Size(180, 42);
             label1.TabIndex = 0;
-            label1.Text = "HahuEvents";
+            label1.Text = " HahuEvents";
             label1.Click += label1_Click;
+            // 
+            // btnLogout
+            // 
+            btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnLogout.BackColor = Color.White;
+            btnLogout.FlatAppearance.BorderSize = 0;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.ForeColor = Color.Firebrick;
+            btnLogout.Location = new Point(5, 480);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Padding = new Padding(12, 0, 0, 0);
+            btnLogout.Size = new Size(175, 42);
+            btnLogout.TabIndex = 8;
+            btnLogout.Text = "Logout";
+            btnLogout.TextAlign = ContentAlignment.MiddleLeft;
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // pnlHeader
             // 
@@ -299,7 +303,7 @@ namespace HahuEvents.Desktop.Forms
             dgvAllEvents.Columns.AddRange(new DataGridViewColumn[] { colEventId, colEventTitle, colOrganizer, colEventDate, colLocation, colCapacity, colRegistrations, colStatus, colViewDetails });
             dgvAllEvents.Dock = DockStyle.Fill;
             dgvAllEvents.GridColor = Color.FromArgb(217, 223, 234);
-            dgvAllEvents.Location = new Point(0, 134);
+            dgvAllEvents.Location = new Point(0, 168);
             dgvAllEvents.Margin = new Padding(3, 2, 3, 2);
             dgvAllEvents.MultiSelect = false;
             dgvAllEvents.Name = "dgvAllEvents";
@@ -308,7 +312,7 @@ namespace HahuEvents.Desktop.Forms
             dgvAllEvents.RowHeadersWidth = 51;
             dgvAllEvents.RowTemplate.Height = 30;
             dgvAllEvents.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAllEvents.Size = new Size(842, 306);
+            dgvAllEvents.Size = new Size(842, 272);
             dgvAllEvents.TabIndex = 2;
             // 
             // colEventId
@@ -474,6 +478,15 @@ namespace HahuEvents.Desktop.Forms
             cmbOrganizerFilter.Size = new Size(140, 23);
             cmbOrganizerFilter.TabIndex = 1;
             // 
+            // txtSearchLocation
+            // 
+            txtSearchLocation.Location = new Point(190, 10);
+            txtSearchLocation.Margin = new Padding(3, 2, 3, 2);
+            txtSearchLocation.Name = "txtSearchLocation";
+            txtSearchLocation.PlaceholderText = "Filter by location";
+            txtSearchLocation.Size = new Size(200, 23);
+            txtSearchLocation.TabIndex = 1;
+            // 
             // txtSearchEvent
             // 
             txtSearchEvent.Location = new Point(14, 10);
@@ -482,16 +495,7 @@ namespace HahuEvents.Desktop.Forms
             txtSearchEvent.PlaceholderText = "Search by title";
             txtSearchEvent.Size = new Size(170, 23);
             txtSearchEvent.TabIndex = 0;
-            //
-            // txtSearchLocation
-            //
-            txtSearchLocation.Location = new Point(190, 10);
-            txtSearchLocation.Margin = new Padding(3, 2, 3, 2);
-            txtSearchLocation.Name = "txtSearchLocation";
-            txtSearchLocation.PlaceholderText = "Filter by location";
-            txtSearchLocation.Size = new Size(200, 23);
-            txtSearchLocation.TabIndex = 1;
-            //
+            // 
             // pnlSummaryCards
             // 
             pnlSummaryCards.Controls.Add(panel3);
@@ -671,7 +675,6 @@ namespace HahuEvents.Desktop.Forms
 
         private Panel pnlSidebar;
         private Label label1;
-        private Button button5;
         private Button button4;
         private Button button3;
         private Button button2;
@@ -716,6 +719,7 @@ namespace HahuEvents.Desktop.Forms
         private Label label12;
         private Label label10;
         private Label label9;
-        private Button button6;
+        private Label lblMenuTitle;
+        private Button btnLogout;
     }
 }

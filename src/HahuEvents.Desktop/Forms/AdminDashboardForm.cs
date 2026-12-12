@@ -27,7 +27,7 @@ namespace HahuEvents.Desktop.Forms
             InitializeComponent();
             ConfigureAdditionalViews();
             button4.Click += button4_Click;
-            button5.Click += button5_Click;
+            
             dgvAllEvents.CellContentClick += dgvAllEvents_CellContentClick;
             dgvAllEvents.CellFormatting += dgvAllEvents_CellFormatting;
             cmbStatusFilter.SelectedIndex = 0;
@@ -50,20 +50,6 @@ namespace HahuEvents.Desktop.Forms
             _eventApiService = eventApiService;
             _authApiService = authApiService;
             _reportApiService = reportApiService;
-
-            var logoutButton = new Button
-            {
-                Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom,
-                FlatStyle = FlatStyle.Flat,
-                ForeColor = Color.Firebrick,
-                Location = new Point(10, 480),
-                Name = "btnLogout",
-                Size = new Size(172, 30),
-                Text = "Logout",
-                TextAlign = ContentAlignment.MiddleLeft
-            };
-            logoutButton.Click += btnLogout_Click;
-            pnlSidebar.Controls.Add(logoutButton);
             FormClosed += (_, _) => _authApiService.Logout();
 
             BuildReportsPanel();
@@ -311,7 +297,7 @@ namespace HahuEvents.Desktop.Forms
             _infoPanel.Visible = view == _infoPanel;
             if (_pnlReports is not null)
                 _pnlReports.Visible = view == _pnlReports;
-            foreach (Button button in new[] { button1, button2, button3, button4, button5 })
+            foreach (Button button in new[] { button1, button2, button3, button4 })
             {
                 bool selected = button == selectedButton;
                 button.BackColor = selected ? Color.FromArgb(36, 87, 197) : Color.White;
@@ -544,13 +530,7 @@ namespace HahuEvents.Desktop.Forms
 
         private void button6_Click(object sender, EventArgs e) => ShowDashboardView();
 
-        private void button5_Click(object? sender, EventArgs e)
-        {
-            ShowInfoView(
-                "System Settings",
-                "There are no system settings to manage yet.",
-                button5);
-        }
+       
 
         private void label1_Click(object sender, EventArgs e) => ShowDashboardView();
 
